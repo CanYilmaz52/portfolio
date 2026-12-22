@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "date": "26.02.2026",
+    "project": "Car Wash Simulation",
+    "project_tag": "game",
+    "title_tr": "Araba Yıkama Sim — İlk Büyük Güncelleme",
+    "title_en": "Car Wash Sim — First Major Update",
+    "text_tr": "Bu güncellemede dinamik kirlenme sistemi tamamen yeniden yazıldı. Artık araç hızına bağlı olarak kir dağılımı çok daha gerçekçi görünüyor.",
+    "text_en": "In this update, the dynamic dirt system was completely rewritten. Dirt distribution now looks much more realistic based on vehicle speed.",
+    "updates_tr": [
+      "RenderTexture çözünürlüğü 512'den 1024'e yükseltildi",
+      "Hıza bağlı kir yoğunluğu algoritması iyileştirildi",
+      "Köpük shader'ına yeni katman eklendi",
+      "Çoklu araç desteğinde bellek sızıntısı giderildi"
+    ],
+    "updates_en": [
+      "RenderTexture resolution increased from 512 to 1024",
+      "Speed-based dirt density algorithm improved",
+      "New layer added to foam shader",
+      "Memory leak in multi-vehicle support fixed"
+    ],
+    "images": ["carwash-1.png", "carwash-2.png"],
+    "videos": [
+      {
+        "label": "Car Wash Demo v2",
+        "url": "https://drive.google.com/file/d/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl/view?usp=drive_link"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "date": "15.02.2026",
+    "project": "Computer Vision & AI",
+    "project_tag": "cv",
+    "title_tr": "YOLO Pipeline — YOLOv11 Entegrasyonu",
+    "title_en": "YOLO Pipeline — YOLOv11 Integration",
+    "text_tr": "Mevcut YOLOv8 pipeline'ına YOLOv11 desteği eklendi. Yeni model özellikle küçük nesnelerde belirgin performans artışı sağlıyor.",
+    "text_en": "YOLOv11 support added to the existing YOLOv8 pipeline. The new model shows significant performance improvement especially for small objects.",
+    "updates_tr": [
+      "YOLOv11 model ağırlıkları entegre edildi",
+      "Küçük nesne tespitinde %15 doğruluk artışı",
+      "Inference hızı optimize edildi — 43ms → 31ms",
+      "Yeni veri seti etiketleme pipeline'ı oluşturuldu"
+    ],
+    "updates_en": [
+      "YOLOv11 model weights integrated",
+      "15% accuracy improvement in small object detection",
+      "Inference speed optimized — 43ms → 31ms",
+      "New dataset labeling pipeline created"
+    ],
+    "images": ["object-tracknig.png"],
+    "videos": [
+      {
+        "label": "Tank · Plane · Human Detection",
+        "url": "https://drive.google.com/file/d/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9/view?usp=sharing"
+      },
+      {
+        "label": "Jet Detecting + Tracking",
+        "url": "https://drive.google.com/file/d/1wEhZxV3zJNh2LcVheD0E4jXZeDYmK-0R/view?usp=sharing"
+      }
+    ]
+  }
+]

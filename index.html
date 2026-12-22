@@ -1,1908 +1,442 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Can YILMAZ — Engineering Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0a0a0f;
-    --surface: #111118;
-    --surface2: #1a1a24;
-    --border: #22222e;
-    --accent: #00e5ff;
-    --accent2: #7c3aed;
-    --accent3: #10b981;
-    --text: #e8e8f0;
-    --muted: #6b6b80;
-    --tag-bg: rgba(0,229,255,0.08);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.3;
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 48px;
-    background: rgba(10,10,15,0.85);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 18px;
-    color: var(--text);
-    text-decoration: none;
-    letter-spacing: -0.5px;
-  }
-  .nav-logo span { color: var(--accent); }
-
-  .nav-right { display: flex; align-items: center; gap: 32px; }
-
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--accent); }
-
-  .lang-switcher {
-    display: flex;
-    align-items: center;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  .lang-btn {
-    padding: 7px 16px;
-    cursor: pointer;
-    color: var(--muted);
-    transition: all 0.2s;
-    background: transparent;
-    border: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .lang-btn.active { background: var(--accent); color: #000; font-weight: 600; }
-  .lang-btn:not(.active):hover { color: var(--accent); }
-
-  .lang-en [data-tr] { display: none !important; }
-  .lang-tr [data-en] { display: none !important; }
-
-  section { position: relative; z-index: 1; }
-
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
-
-  /* HERO */
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 120px 0 80px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-glow {
-    position: absolute;
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
-    top: 50%; left: 60%;
-    transform: translate(-50%,-50%);
-    pointer-events: none;
-  }
-  .hero-glow2 {
-    position: absolute;
-    width: 400px; height: 400px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 70%);
-    top: 20%; left: 10%;
-    pointer-events: none;
-  }
-
-  .hero-label {
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .hero-label::before { content: ''; display: block; width: 40px; height: 1px; background: var(--accent); }
-
-  .hero-name {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(52px, 8vw, 96px);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -3px;
-    margin-bottom: 8px;
-  }
-  .hero-name .line2 { color: transparent; -webkit-text-stroke: 1px rgba(232,232,240,0.3); }
-
-  .hero-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--accent);
-    margin-bottom: 32px;
-    letter-spacing: 0.05em;
-  }
-
-  .hero-desc { max-width: 540px; color: var(--muted); line-height: 1.8; margin-bottom: 48px; font-size: 13px; }
-
-  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
-
-  .tag {
-    background: var(--tag-bg);
-    border: 1px solid rgba(0,229,255,0.15);
-    color: var(--accent);
-    padding: 6px 14px;
-    border-radius: 3px;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-  }
-
-  .hero-links { display: flex; gap: 16px; }
-
-  /* HERO PHOTO */
-.hero-inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 64px;
-  align-items: center;
-  width: 100%;
-}
-
-.hero-photo-wrap {
-  position: relative;
-  flex-shrink: 0;
-}
-
-.hero-photo {
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: top;
-  display: block;
-  border: 2px solid rgba(0,229,255,0.25);
-  filter: grayscale(20%);
-  transition: filter 0.4s, border-color 0.4s;
-}
-
-.hero-photo:hover {
-  filter: grayscale(0%);
-  border-color: var(--accent);
-}
-
-.hero-photo-ring {
-  position: absolute;
-  inset: -12px;
-  border-radius: 50%;
-  border: 1px solid rgba(0,229,255,0.1);
-  animation: spin 12s linear infinite;
-}
-
-.hero-photo-ring::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@media (max-width: 768px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .hero-photo-wrap { display: flex; justify-content: center; order: -1; }
-  .hero-photo { width: 160px; height: 160px; }
-}
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    border-radius: 3px;
-    text-decoration: none;
-    transition: all 0.2s;
-    cursor: pointer;
-    border: none;
-  }
-  .btn-primary { background: var(--accent); color: #000; font-weight: 500; }
-  .btn-primary:hover { background: #fff; transform: translateY(-1px); }
-  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-  .section-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 64px; padding-top: 120px; }
-  .section-num { font-size: 11px; color: var(--accent); letter-spacing: 0.15em; }
-  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(32px, 5vw, 56px); font-weight: 800; letter-spacing: -2px; line-height: 1; }
-  .section-line { flex: 1; height: 1px; background: var(--border); margin-left: 24px; align-self: center; }
-
-  /* PROJECTS */
-  .projects-grid { display: grid; gap: 2px; margin-bottom: 120px; }
-
-  .project-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 40px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s, background 0.3s;
-  }
-  .project-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease;
-  }
-  .project-card:hover { border-color: rgba(0,229,255,0.2); background: var(--surface2); }
-  .project-card:hover::before { transform: scaleX(1); }
-
-  .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
-  .card-category {
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .card-category::before { content: '▸'; font-size: 8px; }
-  .card-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 16px; }
-  .card-desc { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 24px; max-width: 600px; }
-  .card-highlights { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 28px; }
-  .card-highlights li { font-size: 12px; color: #9090a8; display: flex; gap: 10px; }
-  .card-highlights li::before { content: '—'; color: var(--accent); opacity: 0.5; flex-shrink: 0; }
-  .card-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  .stack-tag { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 4px 10px; border-radius: 2px; font-size: 10px; letter-spacing: 0.05em; }
-  .card-links { display: flex; gap: 16px; flex-wrap: wrap; }
-  .card-link { font-size: 11px; color: var(--accent); text-decoration: none; letter-spacing: 0.08em; display: flex; align-items: center; gap: 6px; transition: opacity 0.2s; }
-  .card-link:hover { opacity: 0.7; }
-  .card-num { font-family: 'Syne', sans-serif; font-size: 64px; font-weight: 800; color: transparent; -webkit-text-stroke: 1px var(--border); line-height: 1; user-select: none; }
-  .card-media img {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 16/9;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* SKILLS */
-  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin-bottom: 120px; }
-  .skill-block { background: var(--surface); border: 1px solid var(--border); padding: 36px; }
-  .skill-block-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; margin-bottom: 20px; color: var(--text); display: flex; align-items: center; gap: 10px; }
-  .skill-block-icon { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .icon-cyan { background: var(--accent); }
-  .icon-purple { background: var(--accent2); }
-  .icon-green { background: var(--accent3); }
-  .icon-orange { background: #f59e0b; }
-  .icon-pink { background: #ec4899; }
-  .icon-red { background: #ef4444; }
-  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .skill-list li { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-  .skill-list li::before { content: ''; display: block; width: 4px; height: 1px; background: var(--border); }
-
-  /* PHILOSOPHY */
-  .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin-bottom: 120px; }
-  .phil-card { background: var(--surface); border: 1px solid var(--border); padding: 36px; }
-  .phil-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
-  .phil-text { font-size: 12px; color: var(--muted); line-height: 1.8; }
-
-  /* EXPERIENCE */
-  .exp-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 120px; }
-  .exp-item { background: var(--surface); border: 1px solid var(--border); padding: 32px 40px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start; transition: border-color 0.3s; }
-  .exp-item:hover { border-color: rgba(0,229,255,0.2); }
-  .exp-company { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 4px; }
-  .exp-role { font-size: 12px; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 12px; }
-  .exp-desc { font-size: 12px; color: var(--muted); line-height: 1.7; max-width: 600px; }
-  .exp-date { font-size: 11px; color: var(--muted); text-align: right; white-space: nowrap; }
-  .exp-current { display: inline-block; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); color: var(--accent3); padding: 3px 8px; border-radius: 2px; font-size: 10px; letter-spacing: 0.1em; margin-top: 6px; }
-
-  /* CONTACT */
-  .contact-inner { background: var(--surface); border: 1px solid var(--border); padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-bottom: 80px; }
-  .contact-title { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -2px; line-height: 1.1; margin-bottom: 16px; }
-  .contact-title span { color: var(--accent); }
-  .contact-sub { font-size: 13px; color: var(--muted); margin-bottom: 32px; line-height: 1.7; }
-  .contact-links { display: flex; flex-direction: column; gap: 16px; }
-  .contact-link { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--text); padding: 16px 20px; background: var(--bg); border: 1px solid var(--border); border-radius: 3px; transition: all 0.2s; font-size: 13px; }
-  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
-  .contact-link-icon { font-size: 16px; width: 24px; text-align: center; }
-
-  /* ===================== GALLERY ===================== */
-  #gallery { margin-bottom: 0; }
-
-  .gallery-tabs {
-    display: flex;
-    gap: 2px;
-    margin-bottom: 2px;
-    flex-wrap: wrap;
-  }
-
-  .gallery-tab {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 10px 20px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
-    border-radius: 2px;
-  }
-  .gallery-tab:hover { color: var(--accent); border-color: rgba(0,229,255,0.2); }
-  .gallery-tab.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 600; }
-
-  .gallery-panel { display: none; }
-  .gallery-panel.active { display: block; }
-
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-  }
-
-  .gallery-item {
-    position: relative;
-    overflow: hidden;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    aspect-ratio: 16/9;
-    cursor: pointer;
-  }
-
-  .gallery-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease, filter 0.3s ease;
-    filter: brightness(0.85);
-  }
-
-  .gallery-item:hover img {
-    transform: scale(1.04);
-    filter: brightness(1);
-  }
-
-  .gallery-item-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(10,10,15,0.85) 0%, transparent 60%);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 20px;
-  }
-
-  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
-
-  .gallery-item-label {
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .gallery-item-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.3;
-  }
-
-  /* video items in gallery */
-  .gallery-item-video {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    aspect-ratio: 16/9;
-    overflow: hidden;
-    cursor: pointer;
-    text-decoration: none;
-    display: block;
-  }
-
-  .gallery-item-video::after {
-    content: '▶';
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    color: var(--accent);
-    background: rgba(10,10,15,0.55);
-    opacity: 0;
-    transition: opacity 0.25s;
-  }
-  .gallery-item-video:hover::after { opacity: 1; }
-
-  .gallery-item-video img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: brightness(0.75);
-    transition: filter 0.3s, transform 0.4s;
-  }
-  .gallery-item-video:hover img { filter: brightness(0.55); transform: scale(1.04); }
-
-  .gallery-item-video .gallery-item-overlay { opacity: 1; }
-
-  .gallery-video-placeholder {
-    width: 100%;
-    height: 100%;
-    background: var(--surface2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    transition: background 0.2s;
-  }
-  .gallery-item-video:hover .gallery-video-placeholder { background: var(--surface); }
-
-  .play-icon {
-    width: 48px; height: 48px;
-    border-radius: 50%;
-    border: 1px solid rgba(0,229,255,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent);
-    font-size: 18px;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .gallery-item-video:hover .play-icon {
-    border-color: var(--accent);
-    background: rgba(0,229,255,0.08);
-  }
-
-  /* LIGHTBOX */
-  .lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    background: rgba(10,10,15,0.96);
-    backdrop-filter: blur(12px);
-    align-items: center;
-    justify-content: center;
-  }
-  .lightbox.open { display: flex; }
-
-  .lightbox-inner {
-    position: relative;
-    max-width: 90vw;
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    align-items: center;
-  }
-
-  .lightbox-inner img {
-    max-width: 90vw;
-    max-height: 80vh;
-    object-fit: contain;
-    border: 1px solid var(--border);
-  }
-
-  .lightbox-caption {
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-align: center;
-  }
-
-  .lightbox-close {
-    position: absolute;
-    top: -44px;
-    right: 0;
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 18px;
-    width: 36px; height: 36px;
-    border-radius: 3px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-  }
-  .lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
-
-  .lightbox-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--muted);
-    width: 40px; height: 40px;
-    border-radius: 3px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    transition: all 0.2s;
-  }
-  .lightbox-nav:hover { border-color: var(--accent); color: var(--accent); }
-  .lightbox-prev { left: -56px; }
-  .lightbox-next { right: -56px; }
-  /* =================== END GALLERY =================== */
-
-  /* CV SECTION */
-  .cv-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px;
-    margin-bottom: 120px;
-  }
-
-  .cv-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    transition: border-color 0.3s, background 0.3s;
-    position: relative;
-    overflow: hidden;
-  }
-  .cv-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s ease;
-  }
-  .cv-card:hover { border-color: rgba(0,229,255,0.2); background: var(--surface2); }
-  .cv-card:hover::before { transform: scaleX(1); }
-
-  .cv-lang-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--tag-bg);
-    border: 1px solid rgba(0,229,255,0.15);
-    color: var(--accent);
-    padding: 6px 14px;
-    border-radius: 3px;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    width: fit-content;
-  }
-
-  .cv-preview {
-    width: 100%;
-    aspect-ratio: 3/4;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    overflow: hidden;
-    position: relative;
-    border-radius: 2px;
-  }
-
-  .cv-preview iframe {
-    width: 100%;
-    height: 100%;
-    border: none;
-    pointer-events: none;
-    transform-origin: top left;
-  }
-
-  .cv-preview-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .cv-preview-icon {
-    font-size: 40px;
-    opacity: 0.3;
-  }
-
-  .cv-actions {
-    display: flex;
-    gap: 12px;
-  }
-
-  .btn-cv-download {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 14px 20px;
-    background: var(--accent);
-    color: #000;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    border-radius: 3px;
-    text-decoration: none;
-    transition: all 0.2s;
-    border: none;
-    cursor: pointer;
-  }
-  .btn-cv-download:hover { background: #fff; transform: translateY(-1px); }
-
-  .btn-cv-view {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 14px 20px;
-    background: transparent;
-    color: var(--text);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    border-radius: 3px;
-    text-decoration: none;
-    transition: all 0.2s;
-    border: 1px solid var(--border);
-    cursor: pointer;
-  }
-  .btn-cv-view:hover { border-color: var(--accent); color: var(--accent); }
-
-  .cv-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .cv-meta-title {
-    font-family: 'Syne', sans-serif;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.3px;
-  }
-  .cv-meta-sub {
-    font-size: 11px;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-  }
-
-  @media (max-width: 768px) {
-    .cv-grid { grid-template-columns: 1fr; }
-  }
-  /* CV SECTION END */
-
-  footer { border-top: 1px solid var(--border); padding: 24px 48px; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
-  footer .copy { font-size: 11px; color: var(--muted); }
-  footer .status { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--accent3); }
-  footer .status::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); animation: pulse 2s infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-  @media (max-width: 768px) {
-    nav { padding: 16px 24px; }
-    .nav-links { display: none; }
-    .container { padding: 0 24px; }
-    .section-header { padding-top: 80px; }
-    .philosophy-grid, .skills-grid { grid-template-columns: 1fr; }
-    .contact-inner { grid-template-columns: 1fr; gap: 40px; padding: 40px; }
-    .exp-item { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 8px; padding: 24px; }
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-    .lightbox-prev { left: -44px; }
-    .lightbox-next { right: -44px; }
-  }
-  @media (max-width: 480px) {
-    .gallery-grid { grid-template-columns: 1fr; }
-  }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can Yılmaz | Bilgisayar Mühendisi</title>
+<meta name="description" content="Gerçek zamanlı interaktif simülasyon sistemleri, otonom yazılım mimarileri ve algı tabanlı uygulamalar üzerine çalışıyorum. Çalışmalarım; oyun geliştirme, bilgisayarlı görü, makine öğrenimi ve yapay zeka pipeline tasarımları ile kontrol odaklı simülasyon teknolojilerini kapsamaktadır.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can Yılmaz | Bilgisayar Mühendisi">
+<meta property="og:description" content="Gerçek zamanlı interaktif simülasyon sistemleri, otonom yazılım mimarileri ve algı tabanlı uygulamalar üzerine çalışıyorum. Çalışmalarım; oyun geliştirme, bilgisayarlı görü, makine öğrenimi ve yapay zeka pipeline tasarımları ile kontrol odaklı simülasyon teknolojilerini kapsamaktadır.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='16' cy='16' r='15'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%231b6fb8' d='M0 0h32v32H0z'/%3E%3Cpath fill='%237d5533' d='M-4 20 36 14v24H-4z'/%3E%3Cpath stroke='%23ffc72c' stroke-width='3' d='M5 16h7m8 0h7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=1a365ba0">
+<style>:root{--sky:#1b6fb8;--ground:#7d5533;--accent:#ffc72c;--ink:#10263d;--paper:#f4f8fb}</style>
+<script>
+(function(r){try{var l=localStorage.getItem('lang'),m=localStorage.getItem('theme');if(l==='tr'||l==='en')r.lang=l;if(m==='light'||m==='dark')r.dataset.theme=m}catch(e){}r.classList.add('js')})(document.documentElement);
+</script>
 </head>
-<body class="lang-tr">
-
-<nav>
-  <a href="#hero" class="nav-logo">CY<span>.</span></a>
-  <div class="nav-right">
-    <ul class="nav-links">
-      <li>
-        <a href="#projects" data-tr>Projeler</a>
-        <a href="#projects" data-en>Projects</a>
-      </li>
-      <li>
-        <a href="#skills" data-tr>Yetenekler</a>
-        <a href="#skills" data-en>Skills</a>
-      </li>
-      <li>
-        <a href="#experience" data-tr>Deneyim</a>
-        <a href="#experience" data-en>Experience</a>
-      </li>
-      <li>
-        <a href="#gallery" data-tr>Galeri</a>
-        <a href="#gallery" data-en>Gallery</a>
-      </li>
-      <li>
-        <a href="#vision" data-tr>Vizyon</a>
-        <a href="#vision" data-en>Vision</a>
-      </li>
-      <li>
-        <a href="#cv" data-tr>Özgeçmiş</a>
-        <a href="#cv" data-en>Resume</a>
-      </li> 
-      <li>
-        <a href="#contact" data-tr>İletişim</a>
-        <a href="#contact" data-en>Contact</a>
-      </li>
-    </ul>
-    <div class="lang-switcher">
-      <button class="lang-btn active" id="btn-tr" onclick="setLang('tr')">TR</button>
-      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+<body data-title-tr="Can Yılmaz | Bilgisayar Mühendisi" data-title-en="Can Yılmaz | Computer Engineer">
+<header class="top" id="top">
+  <a class="brand" href="#top">Can Yılmaz</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü / Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <nav id="nav">
+    <a href="#projects"><span data-l="tr" lang="tr">Projeler</span><span data-l="en" lang="en">Projects</span></a>
+    <a href="#skills"><span data-l="tr" lang="tr">Yetenekler</span><span data-l="en" lang="en">Skills</span></a>
+    <a href="#vision"><span data-l="tr" lang="tr">Vizyon</span><span data-l="en" lang="en">Vision</span></a>
+    <a href="#experience"><span data-l="tr" lang="tr">Deneyim</span><span data-l="en" lang="en">Experience</span></a>
+    <a href="#gallery"><span data-l="tr" lang="tr">Galeri</span><span data-l="en" lang="en">Gallery</span></a>
+    <a href="#cv"><span data-l="tr" lang="tr">Özgeçmiş</span><span data-l="en" lang="en">Resume</span></a>
+    <a href="#contact"><span data-l="tr" lang="tr">İletişim</span><span data-l="en" lang="en">Contact</span></a>
+  </nav>
+  <div class="tools">
+    <button type="button" class="theme-btn" aria-label="Açık / koyu tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="half" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-set="tr" lang="tr" aria-label="Türkçe">TR</button><button type="button" data-set="en" lang="en" aria-label="English">EN</button>
     </div>
   </div>
-</nav>
+</header>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-<div class="container">
-    <div class="hero-inner">
-      <div>
-        <div class="hero-label">
-          <span data-tr>Can YILMAZ Portfolyo</span>
-          <span data-en>Can YILMAZ Portfolio</span>
-        </div>
-        <h1 class="hero-name">
-          <div>CAN</div>
-          <div class="line2">YILMAZ</div>
-        </h1>
-        <div class="hero-title">
-          <span data-tr>Bilgisayar Mühendisi</span>
-          <span data-en>Computer Engineer</span>
-        </div>
-        <p class="hero-desc" data-tr>
-          Gerçek zamanlı interaktif simülasyon sistemleri, otonom yazılım mimarileri ve algı tabanlı uygulamalar üzerine çalışıyorum.
-          Çalışmalarım; oyun geliştirme, bilgisayarlı görü, makine öğrenimi ve yapay zeka pipeline tasarımları ile kontrol odaklı simülasyon teknolojilerini kapsamaktadır.
-        </p>
-        <p class="hero-desc" data-en>
-          I work on real-time interactive simulation systems, autonomous software architectures, and perception-based applications.
-          My work covers game development, computer vision, machine learning, AI pipeline design, and control-oriented simulation technologies.
-        </p>
-        <div class="hero-tags">
-          <span class="tag">Unity / C#</span>
-          <span class="tag">C++ / Python</span>
-          <span class="tag">YOLO / OpenCV</span>
-          <span class="tag">ArduPilot / PX4</span>
-          <span class="tag">MAVLink / GCS</span>
-          <span class="tag">SITL</span>
-          <span class="tag">FlightGear / JSBSim</span>
-        </div>
-        <div class="hero-links">
-          <a href="#projects" class="btn btn-primary">
-            <span data-tr>Projeleri Gör ↓</span>
-            <span data-en>View Projects ↓</span>
-          </a>
-          <a href="mailto:canyyilmaz552@gmail.com" class="btn btn-ghost">
-            <span data-tr>İletişime Geç</span>
-            <span data-en>Contact Me</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-photo-wrap">
-        <div class="hero-photo-ring"></div>
-        <img class="hero-photo" src="CanYILMAZ-vesikalik.jpeg" alt="Can YILMAZ">
+<main>
+<section class="hero">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>Can Yılmaz</h1>
+      <p class="role"><span data-l="tr" lang="tr">Bilgisayar Mühendisi</span><span data-l="en" lang="en">Computer Engineer</span></p>
+      <div class="intro"><div data-l="tr" lang="tr"><p>Gerçek zamanlı interaktif simülasyon sistemleri, otonom yazılım mimarileri ve algı tabanlı uygulamalar üzerine çalışıyorum. Çalışmalarım; oyun geliştirme, bilgisayarlı görü, makine öğrenimi ve yapay zeka pipeline tasarımları ile kontrol odaklı simülasyon teknolojilerini kapsamaktadır.</p></div><div data-l="en" lang="en"><p>I work on real-time interactive simulation systems, autonomous software architectures, and perception-based applications. My work covers game development, computer vision, machine learning, AI pipeline design, and control-oriented simulation technologies.</p></div></div>
+      <div class="actions">
+        <a class="btn main" href="#projects"><span data-l="tr" lang="tr">Projeleri gör</span><span data-l="en" lang="en">View projects</span></a>
+        <a class="btn line" href="mailto:canyyilmaz552@gmail.com"><span data-l="tr" lang="tr">İletişime geç</span><span data-l="en" lang="en">Contact me</span></a>
       </div>
     </div>
+    <div class="adi">
+      <svg class="ladder" viewBox="-300 -300 600 600" aria-hidden="true">
+        <g class="roll">
+          <path d="M-110 188H110"/>
+          <path d="M-55 222H55"/>
+          <path class="hz" d="M-300 0H-190M190 0H300"/>
+          <path transform="rotate(-60)" d="M0 -196V-216"/>
+          <path transform="rotate(-45)" d="M0 -196V-207"/>
+          <path transform="rotate(-30)" d="M0 -196V-216"/>
+          <path transform="rotate(-20)" d="M0 -196V-207"/>
+          <path transform="rotate(-10)" d="M0 -196V-207"/>
+          <path transform="rotate(0)" d="M0 -196V-216"/>
+          <path transform="rotate(10)" d="M0 -196V-207"/>
+          <path transform="rotate(20)" d="M0 -196V-207"/>
+          <path transform="rotate(30)" d="M0 -196V-216"/>
+          <path transform="rotate(45)" d="M0 -196V-207"/>
+          <path transform="rotate(60)" d="M0 -196V-216"/>
+        </g>
+        <path class="ref" d="M-236 0h54v16M236 0h-54v16"/>
+        <path class="ptr" d="M0 -190l-10 17h20z"/>
+      </svg>
+<img class="photo" src="CanYILMAZ-vesikalik.jpeg" alt="Can Yılmaz">    </div>
+    <ul class="hero-tags"><li>Unity / C#</li><li>C++ / Python</li><li>YOLO / OpenCV</li><li>ArduPilot / PX4</li><li>MAVLink / GCS</li><li>SITL</li><li>FlightGear / JSBSim</li></ul>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="section-num">01</span>
-      <h2 class="section-title">
-        <span data-tr>Projeler</span>
-        <span data-en>Projects</span>
-      </h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="projects-grid">
-
-      <div class="project-card fade-in">
-        <div class="card-header">
-          <div>
-            <span data-tr>Kamikaze Algoritmaları</span>
-            <span data-en>Kamikaze Algorithms</span>
-            <h3 class="card-title">
-              <span data-tr>Otonom Hedefe Yönelim ve Güdüm Algoritmaları</span>
-              <span data-en>Autonomous Target Guidance and Guidance Algorithms</span>
-            </h3>
-          </div>
-          <div class="card-num">02</div>
-        </div>
-        <p class="card-desc" data-tr>
-          FlightGear + ArduPilot SITL + JSBSim ortamında, Python/pymavlink kullanarak sabit kanatlı İHA için LOS ve ProNav tabanlı otonom hedef takip, yönelme ve hassas yaklaşma sistemi geliştirdim; FSM, hedef konum/hız kestirimi, PID optimizasyonu ve gerçek zamanlı UDP telemetrisi ile yaklaşma hassasiyetini 300–900 m’den 13–30 m seviyesine iyileştirdim.
-        </p>
-        <p class="card-desc" data-en>
-          Developed an autonomous target tracking, guidance, and precision approach system for a fixed-wing UAV in FlightGear + ArduPilot SITL + JSBSim using Python/pymavlink, implementing LOS and ProNav guidance, FSM-based flight phases, target position/velocity prediction, PID optimization, and real-time UDP telemetry, improving approach accuracy from 300–900 m to 13–30 m.
-        </p>
-        <ul class="card-highlights">
-          <li><span data-tr>FlightGear + ArduPilot SITL + JSBSim simülasyon ortamında, sabit kanatlı bir İHA için otonom hedef tespiti, yönelme ve hassas yaklaşma manevraları gerçekleştiren bir kontrol sistemi geliştirdim; Python ve pymavlink ile CRUISE → ALIGN → ROLL_OUT → DIVE fazlarından oluşan bir durum makinesi (FSM) tasarladım.</span><span data-en>Developed a control system for a fixed-wing UAV in a FlightGear + ArduPilot SITL + JSBSim simulation environment, enabling autonomous target detection, guidance, and precision approach maneuvers. Designed a Python/pymavlink-based Finite State Machine (FSM) consisting of CRUISE → ALIGN → ROLL_OUT → DIVE phases.</span></li>
-          <li><span data-tr>Line-of-Sight (LOS) tabanlı sürekli açı takibi ve Proportional Navigation (ProNav) güdüm algoritmalarını uyguladım; hedef hız tahmini ve gelecekteki konum kestirimi (lead-time prediction) ile kapanma hızına dayalı dinamik zamanlama geliştirdim.</span><span data-en>Implemented continuous Line-of-Sight (LOS) angle tracking and Proportional Navigation (ProNav) guidance algorithms. Added target velocity estimation and lead-time prediction to enable dynamic timing based on closing velocity.</span></li>
-          <li><span data-tr>PID kontrolcülerdeki osilasyon problemlerini low-pass rate filtreleme ve faz-bazlı kazanç ayarlamalarıyla çözdüm; sabit hedefe yaklaşma hassasiyetini 300-900m seviyesinden 13 30m seviyesine indirdim.</span><span data-en>Resolved PID controller oscillation issues through low-pass rate filtering and phase based gain tuning, improving fixed-target approach accuracy from approximately 300 900 m to 13–30 m.</span></li>
-          <li><span data-tr>Telemetri veri akışını, ilk aşamadaki Telnet tabanlı senkron okumadan (~1Hz) FlightGear native UDP protokolüne geçirerek ~20Hz gerçek zamanlı, düşük gecikmeli hale getirdim.</span><span data-en>Reworked the telemetry data pipeline from an initial Telnet-based synchronous approach (~1 Hz) to FlightGear's native UDP protocol, achieving approximately 20 Hz real time communication with lower latency.</span></li>
-          <li><span data-tr>JSBSim uçuş dinamiği modelinde eksik aerodinamik stabilite türevlerini (Clp, Cmq, Cnr, Cmalpha, Clbeta, Cnbeta) tanımlayarak uçağın doğal kararlılığını sağladım; Euler açısı tekilliği, rudder-roll aerodinamik kuplajı ve LOS hesaplama tekilliği gibi kök nedenleri tespit edip feed-forward kompanzasyon ve kademeli kazanç geçişleriyle çözdüm.</span><span data-en>Defined missing aerodynamic stability derivatives (Clp, Cmq, Cnr, Cmalpha, Clbeta, Cnbeta) in the JSBSim flight dynamics model to improve the aircraft's natural stability. Identified and addressed root causes including Euler-angle singularities, rudder-roll aerodynamic coupling, and LOS calculation singularities using feed-forward compensation and gradual gain transitions.</span></li>
-          <li><span data-tr>Blender'da 3D hedef modeli hazırlayıp FlightGear AI senaryo sistemine entegre ettim; ArduPilot SITL parametre ve motor/frame konfigürasyonlarını (plane-jet frame, AUTOTUNE) uçuş performans hedeflerine göre optimize ettim.</span><span data-en>Created a 3D target model in Blender and integrated it into FlightGear's AI scenario system. Optimized ArduPilot SITL parameters and engine/frame configurations, including the plane-jet frame and AUTOTUNE settings, based on flight performance requirements</span></li>
-        </ul>
-        <div class="card-stack">
-          <span class="stack-tag">Python</span>
-          <span class="stack-tag">FlightGear</span>
-          <span class="stack-tag">MAVLink</span>
-          <span class="stack-tag">Kamikaze</span>
-          <span class="stack-tag">Guidance Algorithms</span>
-        </div>
-          <div class="card-media">
-              <img src="DivePhoto.png" alt="Project preview">
-          </div>
-        <div class="card-links">
-          <a href="https://drive.google.com/file/d/15o9vk07hlMzBe_XQVWSlmqEzkcaserSa/view?usp=sharing" target="_blank" class="card-link">▶ Dive Photo</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="card-header">
-          <div>
-            <span data-tr>Oyun Geliştirme</span>
-            <span data-en>Game Development</span>
-            <h3 class="card-title">
-              <span data-tr>Princess (2D Metroidvania) (Geliştiriliyor)</span>
-              <span data-en>Princess (2D Metroidvania) (In-Development)</span>
-            </h3>
-          </div>
-          <div class="card-num">02</div>
-        </div>
-        <p class="card-desc" data-tr>
-          Unity 6 ve C# kullanarak baştan sona geliştirmekte olduğum, pixel art tarzında 2D metroidvania platform oyunu. Proje; çift zıplama, sınırlı şarjlı dash, duvar kayma/zıplama ve yönlü parry sistemi gibi tam donanımlı bir hareket/kombat mimarisi üzerine kurulmuştur. Oyun, kraliçesi tarafından karanlığa sürüklenmiş büyülü bir krallıkta geçiyor: Kötü Kraliçe, prensesin anılarını parça parça kırıp dünyaya saçmış. Oyuncu orman, kristal mağaralar, mahzen ve son olarak saray bölümlerinde ilerleyerek bu anı parçalarını (shard) topluyor; her parça toplandığında bir fotoğraf bulmaca gibi yavaşça açılıyor. Dört bölümün her birinde farklı saldırı paternlerine sahip, faz geçişli mini boss'lar bulunuyor; oyun, Saray'da Kötü Kraliçe ile final boss savaşında doruğa ulaşıyor. Prenses tüm bölümleri ve Kraliçe'yi yenerse, hayatının aşkını ruhlar âleminden geri kazanıyor.
-        </p>
-        <p class="card-desc" data-en>
-          A fully self-developed 2D pixel-art metroidvania platformer built in Unity 6 with C#. The project features a complete movement and combat architecture: double jump, charge-based dash, wall slide/wall jump, and a directional parry system. The story follows a princess in an enchanted kingdom corrupted by a Dark Queen, who has shattered the princess's memories and scattered them across the world. The player progresses through four distinct regions — an enchanted forest, crystal caves, an underground crypt, and a final palace — collecting memory shards that gradually reveal a fragmented photograph puzzle as more pieces are found. Each region ends with a multi-phase mini-boss with unique attack patterns, culminating in a final showdown with the Dark Queen herself in the palace. If the princess overcomes every region and defeats the Queen, she reclaims the love of her life from the realm of spirits.
-        </p>
-        <ul class="card-highlights">
-          <li><span data-tr>Çift zıplama, coyote-time/jump-buffer destekli zıplama sistemi</span><span data-en>Double jump with coyote-time and jump-buffer support</span></li>
-          <li><span data-tr>Şarj tabanlı dash sistemi (sınırlı kullanım, checkpoint/boss odasında yenilenir)</span><span data-en>Charge-based dash system (limited uses, refilled at checkpoints/boss arenas)</span></li>
-          <li><span data-tr>Duvar kayma, duvar zıplama ve yönlü kılıç/parry kombat mekaniği</span><span data-en>Wall slide, wall jump, and directional sword/parry combat mechanics</span></li>
-          <li><span data-tr>Faz geçişli, her biri farklı saldırı paternine sahip boss mimarisi (BossBase abstract sistem)</span><span data-en>Phase-transition boss architecture with unique attack patterns per boss (abstract BossBase system)</span></li>
-          <li><span data-tr>Animator tabanlı düşman yapay zekası: devriye, uçan ve menzilli düşman tipleri</span><span data-en>Animator-driven enemy AI: patrol, flying, and ranged enemy archetypes</span></li>
-          <li><span data-tr>Parça toplama tabanlı anı/fotoğraf bulmaca sistemi (Journal UI ile görüntülenir)</span><span data-en>Shard-collection memory/photo puzzle system (viewable via in-game Journal UI)</span></li>
-          <li><span data-tr>JSON tabanlı çoklu slot kayıt/yükleme sistemi (GameManager + SaveSystem)</span><span data-en>JSON-based multi-slot save/load system (GameManager + SaveSystem)</span></li>
-          <li><span data-tr>Yerçekimi ters çevirme bölgeleri, basınç düğmesi ve nesne taşıma bulmacaları</span><span data-en>Gravity-flip zones, pressure-plate puzzles, and pickup/carry object mechanics</span></li>
-          <li><span data-tr>Cinemachine ile sinematik açılış zoom'u ve takip kamerası</span><span data-en>Cinemachine-driven cinematic intro zoom and follow camera</span></li>
-          <li><span data-tr>Tilemap tabanlı seviye tasarımı ve katmanlı parallax arka plan sistemi</span><span data-en>Tilemap-based level design with layered parallax background system</span></li>
-          <li><span data-tr>Hasar veren zeminler, hareketli platformlar ve hasar sayısı (damage number) UI'ı</span><span data-en>Hazard zones, moving platforms, and floating damage number UI</span></li>
-        </ul>
-        <div class="card-stack">
-          <span class="stack-tag">Unity 6</span>
-          <span class="stack-tag">C#</span>
-          <span class="stack-tag">New Input System</span>
-          <span class="stack-tag">Cinemachine</span>
-          <span class="stack-tag">2D Animation</span>
-          <span class="stack-tag">Tilemap</span>
-          <span class="stack-tag">JSON Save System</span>
-        </div>
-          <div class="card-media">
-            <img src="princess-1.png" alt="Project preview">
-          </div>
-        <div class="card-links">
-          <a href="https://drive.google.com/file/d/1-d4E69lV9yUYnmxbpidzzZ8tfNqyDYDM/view?usp=sharing" target="_blank" class="card-link">▶ Main Screen</a>
-          <a href="https://drive.google.com/file/d/17KdYJvcWNk_I310wxm0IxMEBYleDxgHc/view?usp=sharing" target="_blank" class="card-link">▶ Level-1 Image 2</a>
-          <a href="https://drive.google.com/file/d/1KFfdvCxs0zoyIfOWutm1TCTnzddXCord/view?usp=sharing" target="_blank" class="card-link">▶ Level-1 Image 3</a>
-          <a href="https://drive.google.com/file/d/1OEkz9aKLS9HsZ8KvumzSqwQfZff9JwTZ/view?usp=sharing" target="_blank" class="card-link">▶ Level-1 Image 4</a>
-          <a href="https://drive.google.com/file/d/1XgEKH1cRRaUOvir0fk-nlZR7UEEneSm2/view?usp=sharing" target="_blank" class="card-link">▶ Level-1 Image 5</a>
-          <a href="https://drive.google.com/file/d/1IcI3aNEJ7gAV61DVtycHk5PUgXNkpM4b/view?usp=sharing" target="_blank" class="card-link">▶ Level-1 Image 6</a>
-          <a href="https://drive.google.com/file/d/1BSfSQCSLwlC28RPPTUFIuD62pbUKM7BD/view?usp=sharing" target="_blank" class="card-link">▶ Level-2 Image 7</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="card-header">
-          <div>
-            <span data-tr>Oyun Geliştirme</span>
-            <span data-en>Game Development</span>
-            <h3 class="card-title">
-              <span data-tr>Araba Yıkama Simülasyonu</span>
-              <span data-en>Car Wash Simulation</span>
-            </h3>
-          </div>
-          <div class="card-num">01</div>
-        </div>
-        <p class="card-desc" data-tr>
-          Unity &amp; C# kullanarak geliştirdiğim araba yıkama simülasyon projesinde yalnızca mekanik implementasyon değil, aynı zamanda oynanış tasarımı ve sistem mimarisi geliştirme süreçleri üzerinde de çalışıyorum. Proje; dinamik kirlenme simülasyonu, fizik tabanlı araç davranışı ve görev odaklı interaktif oyun akışı üzerine kurulmuştur. 
-          Oyuncu ilerleme sistemi, mahalle/çevre tasarımı ve karaktere bağlı görev yapısı aşamalı olarak geliştirilmektedir.
-        </p>
-        <p class="card-desc" data-en>
-          A car wash simulation game developed using Unity &amp; C#. Beyond mechanical implementation, I focus on gameplay architecture and system-level design. The project is built on dynamic dirt simulation, physics-based vehicle behavior, and mission-oriented interactive gameplay flow.
-          Environment design (neighborhood areas), character-based task structures, and progression mechanics are being developed iteratively.
-        </p>
-        <ul class="card-highlights">
-          <li><span data-tr>RenderTexture + UV haritalama ile prosedürel kir sistemi</span><span data-en>Procedural dirt system using RenderTexture and UV mapping</span></li>
-          <li><span data-tr>Shader Graph ile kir maskesi ve köpük katmanı materyal tasarımı</span><span data-en>Shader Graph-based dirt mask and foam layer material design</span></li>
-          <li><span data-tr>Mouse ivmesi tabanlı temizlik mekaniği</span><span data-en>Mouse acceleration-based cleaning mechanic</span></li>
-          <li><span data-tr>WheelCollider ile fizik tabanlı araç hareket modeli</span><span data-en>Physics-driven vehicle movement using WheelCollider</span></li>
-          <li><span data-tr>Hıza bağlı dinamik kirlenme ve su efektleri</span><span data-en>Speed-dependent dynamic dirt accumulation and water effects</span></li>
-          <li><span data-tr>Line Renderer + Particle System ile su akış simülasyonu</span><span data-en>Water flow simulation using Line Renderer and Particle System</span></li>
-          <li><span data-tr>Multi-vehicle destekli bağımsız DirtController mimarisi</span><span data-en>Independent DirtController architecture supporting multiple vehicles</span></li>
-        </ul>
-        <div class="card-stack">
-          <span class="stack-tag">Unity</span>
-          <span class="stack-tag">C#</span>
-          <span class="stack-tag">Shader Graph</span>
-          <span class="stack-tag">RenderTexture</span>
-          <span class="stack-tag">Physics</span>
-          <span class="stack-tag">Particle System</span>
-        </div>
-          <div class="card-media">
-            <img src="carwash-1.png" alt="Project preview">
-          </div>
-        <div class="card-links">
-          <a href="https://drive.google.com/file/d/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl/view?usp=drive_link" target="_blank" class="card-link">▶ Car Wash Demo Video</a>
-          <a href="https://drive.google.com/file/d/1C3eIg3MGQMid6v3RbBlvzt2A2D4Xwtu2/view?usp=drive_link" target="_blank" class="card-link">▶ Car Paint Demo Video 2</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="card-header">
-          <div>
-            <span data-tr>Oyun Geliştirme</span>
-            <span data-en>Game Development</span>
-            <h3 class="card-title">
-              <span data-tr>2D Parkur Oyunu (Geliştirme Aşamasında)</span>
-              <span data-en>2D Platformer Game (Under Development)</span>
-            </h3>
-          </div>
-          <div class="card-num">02</div>
-        </div>
-        <p class="card-desc" data-tr>
-          Unity &amp; C# kullanarak geliştirdiğim 2D parkur oyunu, temel oynanış mekaniklerinin tasarımı ve prototipleme sürecine odaklanmaktadır. Proje kapsamında çift zıplama (double jump) mekaniği, nesne fırlatma tabanlı etkileşim sistemi ve bölüm geçişlerini sağlayan portal yapısı geliştirilmiştir.
-          Proje, tam ölçekli üretim aşamasına ulaşmamış olup gameplay mekanik araştırma çalışması olarak ilerletilmektedir.
-        </p>
-        <p class="card-desc" data-en>
-          A 2D platformer prototype developed with Unity &amp; C#. The project focuses on core gameplay mechanic design and prototyping.
-          Features include double jump movement, projectile-based interaction system, and portal-based level transitions.
-          The project has not reached full production scale and is currently treated as a gameplay mechanics research implementation.
-        </p>
-        <ul class="card-highlights">
-          <li><span data-tr>Double jump karakter hareket mekaniği</span><span data-en>Double jump character movement mechanic</span></li>
-          <li><span data-tr>Nesne fırlatma tabanlı etkileşim sistemi</span><span data-en>Projectile-based interaction system</span></li>
-          <li><span data-tr>Bölümler arası portal geçiş sistemi</span><span data-en>Portal-based level transition system</span></li>
-          <li><span data-tr>Temel platformer fizik kontrol algoritması</span><span data-en>Basic platformer physics control logic</span></li>
-        </ul>
-        <div class="card-stack">
-          <span class="stack-tag">Unity</span>
-          <span class="stack-tag">C#</span>
-          <span class="stack-tag">2D Physics</span>
-          <span class="stack-tag">Gameplay Programming</span>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="card-header">
-          <div>
-            <div class="card-category">Computer Vision &amp; AI</div>
-            <h3 class="card-title">
-              <span data-tr>Gerçek Zamanlı Tespit<br>&amp; Takip</span>
-              <span data-en>Real-time Detection<br>&amp; Tracking</span>
-            </h3>
-          </div>
-          <div class="card-num">03</div>
-        </div>
-        <p class="card-desc" data-tr>YOLOv5/v7/v8/v11 tabanlı nesne tespiti ve takip sistemi. Sabit kanatlı İHA görevlerinde gerçek zamanlı hedef tanıma ve MAVLink tabanlı GCS entegrasyonu.</p>
-        <p class="card-desc" data-en>Object detection and tracking based on YOLOv5/v7/v8/v11. Real-time target recognition in fixed-wing UAV missions, integrated with MAVLink-based GCS.</p>
-        <ul class="card-highlights">
-          <li><span data-tr>Veri seti toplama, etiketleme ve model eğitimi yönetimi</span><span data-en>Dataset collection, labeling, and model training management</span></li>
-          <li><span data-tr>OpenCV ile gerçek zamanlı video akışı üzerinde nesne takibi</span><span data-en>Real-time object tracking on live video stream with OpenCV</span></li>
-          <li><span data-tr>YOLO modellerinin MAVLink tabanlı GCS'e entegrasyonu</span><span data-en>Integration of YOLO models into MAVLink-based GCS</span></li>
-          <li><span data-tr>Otonom görev değişimi ve hedef önceliklendirme modülü</span><span data-en>Autonomous mission switching and target prioritization module</span></li>
-        </ul>
-        <div class="card-stack">
-          <span class="stack-tag">Python</span><span class="stack-tag">C++</span><span class="stack-tag">YOLOv5/v8/v11</span><span class="stack-tag">OpenCV</span><span class="stack-tag">MAVLink</span>
-        </div>
-        <div class="card-media-group">
-          <div class="card-media">
-            <img src="object-tracknig.png" alt="Project preview">
-          </div>
-          <div class="card-links">
-            <a href="https://drive.google.com/file/d/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9/view?usp=sharing" target="_blank" class="card-link">▶ Tank-Plane-Human Detecting + Tracking</a>
-            <a href="https://drive.google.com/file/d/1z67UuzHLYBQu-Tm9FbC7kFJR6uqDyyEA/view?usp=sharing" target="_blank" class="card-link">▶ Crowded Road Detecting + Tracking</a>
-            <a href="https://drive.google.com/file/d/1wEhZxV3zJNh2LcVheD0E4jXZeDYmK-0R/view?usp=sharing" target="_blank" class="card-link">▶ Jet Detecting + Tracking</a>
-            <a href="https://drive.google.com/file/d/1pu5R4JCZ0dSeaUaWZR2txzXBmn7RFV_d/view?usp=sharing" target="_blank" class="card-link">▶ Birdview Detecting + Tracking</a>
-            <a href="https://drive.google.com/file/d/1b39yQakvHHEDPGP2jsblenWo4SmjxeaP/view?usp=sharing" target="_blank" class="card-link">▶ Car Traffic Detecting + Tracking</a>
-            <a href="https://drive.google.com/file/d/1DrHOThptEQtadYqsqH3jXUZSxmmRanYV/view?usp=sharing" target="_blank" class="card-link">▶ Airport Detecting + Tracking</a>
-            <a href="https://drive.google.com/file/d/1AIouRP_DvyBLONqvtkbTzuXztQNgsqjB/view?usp=sharing" target="_blank" class="card-link">▶ Fire &amp; Jets Detecting + Tracking</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="card-header">
-          <div>
-            <div class="card-category">
-              <span data-tr>Otonom Uçuş Simülasyonu</span>
-              <span data-en>Flight Autonomous Simulation</span>
-            </div>
-            <h3 class="card-title">
-              <span data-tr>SITL Simülasyon<br>Test Ortamı</span>
-              <span data-en>SITL Simulation<br>Testbed</span>
-            </h3>
-          </div>
-          <div class="card-num">04</div>
-        </div>
-        <p class="card-desc" data-tr>ArduPilot + FlightGear / JSBSim ortamında sabit kanatlı İHA için SITL simülasyon test ortamı. Flight Termination Algorithm (FTA) tasarımı ve otonom senaryo yürütme.</p>
-        <p class="card-desc" data-en>SITL simulation testbed for fixed-wing UAVs using ArduPilot + FlightGear / JSBSim. Flight Termination Algorithm (FTA) design and autonomous scenario execution.</p>
-        <ul class="card-highlights">
-          <li><span data-tr>ArduPilot + FlightGear / JSBSim /SITL testleri</span><span data-en>ArduPilot + FlightGear / JSBSim / SITL testing</span></li>
-          <li><span data-tr>Flight Termination Algorithm (FTA) tasarımı ve doğrulaması</span><span data-en>Flight Termination Algorithm (FTA) design and validation</span></li>
-          <li><span data-tr>MAVLink protokolüyle GCS–uçuş kontrolcüsü veri akışı</span><span data-en>GCS–flight controller data flow management via MAVLink</span></li>
-          <li><span data-tr>Otonom görev senaryoları ve kontrol kaybı simülasyonu</span><span data-en>Autonomous mission scenarios and control loss simulation</span></li>
-        </ul>
-        <div class="card-stack">
-          <span class="stack-tag">ArduPilot</span><span class="stack-tag">FlightGear</span><span class="stack-tag">JSBSim</span><span class="stack-tag">MAVLink</span><span class="stack-tag">Python</span>
-        </div>
-        <div class="card-media-group">
-          <div class="card-media">
-            <img src="flightgear+sitl.png" alt="Project preview">
-          </div>
-          <div class="card-links">
-            <a href="https://drive.google.com/file/d/1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy/view?usp=sharing" target="_blank" class="card-link">▶ FlightGear + ArduPlane + YOLO Video</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card fade-in">
-        <div class="card-header">
-          <div>
-            <div class="card-category">
-              <span data-tr>Uçuş Kontrol &amp; Gazebo Test Ortamı</span>
-              <span data-en>Flight Control &amp; Gazebo Testbed</span>
-            </div>
-            <h3 class="card-title">
-              <span data-tr>PX4  &amp; Gazebo<br>Simülasyonu</span>
-              <span data-en>PX4  &amp; Gazebo<br>Simulation</span>
-            </h3>
-          </div>
-          <div class="card-num">05</div>
-        </div>
-        <p class="card-desc" data-tr>PX4 + Gazebo + ROS entegrasyonu ile donanım/sensör simülasyonları. IMU, GPS, barometre, lidar ve kamera modellemesi; görüntü akışı üzerinde YOLO entegrasyonu.</p>
-        <p class="card-desc" data-en>Hardware/sensor simulations via PX4 + Gazebo + ROS integration. IMU, GPS, barometer, lidar and camera modeling; YOLO integration over live image stream.</p>
-        <ul class="card-highlights">
-          <li><span data-tr>PX4 + Gazebo + ROS entegrasyonu: donanım/sensör simülasyonları</span><span data-en>PX4 + Gazebo integration: hardware/sensor simulations</span></li>
-          <li><span data-tr>IMU, GPS, barometre, lidar sensör modelleriyle sistem testleri</span><span data-en>System tests with IMU, GPS, barometer, lidar sensor models</span></li>
-          <li><span data-tr>Kamera → OpenCV işleme → YOLO tespiti pipeline</span><span data-en>Camera integration → OpenCV processing → YOLO detection pipeline</span></li>
-          <li><span data-tr>Deterministik sensör arayüzleri: arıza enjeksiyonu izole</span><span data-en>Deterministic sensor interfaces: fault injection fully isolated</span></li>
-        </ul>
-        <div class="card-stack">
-          <span class="stack-tag">PX4</span><span class="stack-tag">Gazebo</span><span class="stack-tag">ROS</span><span class="stack-tag">MAVLink</span><span class="stack-tag">OpenCV</span><span class="stack-tag">YOLO</span><span class="stack-tag">Linux</span>
-        </div>
-        <div class="card-media-group">
-          <div class="card-media">
-            <img src="gazebo.png" alt="Project preview">
-          </div>
-          <div class="card-links">
-            <a href="https://drive.google.com/file/d/1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON/view?usp=sharing" target="_blank" class="card-link">▶ Gazebo + ROS + YOLO Test Video</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card fade-in" style="grid-column: 1 / -1;">
-        <div class="card-header">
-          <div>
-            <div class="card-category">
-              <span data-tr>Yer Kontrol İstasyonu — Geliştirme Aşamasında</span>
-              <span data-en>Ground Control Station — In Development</span>
-            </div>
-            <h3 class="card-title">
-              <span data-tr>Gerçek Zamanlı Video + AI Destekli<br>GCS Yazılımı</span>
-              <span data-en>GCS with Real-time Video<br>+ AI Inference</span>
-            </h3>
-          </div>
-          <div class="card-num">06</div>
-        </div>
-        <p class="card-desc" data-tr>Qt ve C++ tabanlı, modüler hibrit mimarili (C++ / Python / QML) profesyonel GCS uygulaması. Canlı video akışı, AI tabanlı nesne takibi ve MAVLink üzerinden çift yönlü komut/telemetri yönetimi.</p>
-        <p class="card-desc" data-en>Professional GCS built on Qt and C++ with a modular hybrid architecture (C++ / Python / QML). Live video streaming, AI-based object tracking, and bidirectional command/telemetry management via MAVLink.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
-          <ul class="card-highlights">
-            <li><span data-tr>Canlı video akışı + YOLO tabanlı gerçek zamanlı nesne tespiti</span><span data-en>Live video stream + YOLO-based real-time object detection</span></li>
-            <li><span data-tr>Kayıtlı video analizi ve geçmiş uçuş verisi incelemesi</span><span data-en>Recorded video analysis and historical flight data review</span></li>
-            <li><span data-tr>İHA komut arayüzü: görev planlama ve otonom/manuel komut</span><span data-en>UAV command interface: mission planning and autonomous/manual commands</span></li>
-            <li><span data-tr>MAVLink çift yönlü: telemetri + kontrol sinyalleri</span><span data-en>Bidirectional MAVLink: telemetry + control signal management</span></li>
-          </ul>
-          <ul class="card-highlights">
-            <li><span data-tr>Comms / video / inference / UI thread'leri birbirinden izole</span><span data-en>Comms / video / inference / UI threads fully isolated</span></li>
-            <li><span data-tr>Backpressure stratejisi: inference kuyruğu dolsa da UI responsive</span><span data-en>Backpressure strategy: UI stays responsive even under inference load</span></li>
-            <li><span data-tr>Modüler mimari: C++ core + Python AI + QML arayüz</span><span data-en>Modular architecture: C++ core + Python AI + QML interface</span></li>
-          </ul>
-        </div>
-        <div class="card-stack" style="margin-top:24px;">
-          <span class="stack-tag">C++</span><span class="stack-tag">Python</span><span class="stack-tag">Qt / QML</span><span class="stack-tag">GStreamer / FFmpeg</span><span class="stack-tag">YOLO</span><span class="stack-tag">MAVLink</span>
-        </div>
-        <div class="card-media-group">
-          <div class="card-media">
-            <img src="ULTIMATE_COMBO.png" alt="Project preview">
-          </div>
-          <div class="card-links">
-            <a href="https://drive.google.com/file/d/1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls/view?usp=sharing" target="_blank" class="card-link">▶ GCS_v1 Video</a>
-            <a href="https://drive.google.com/file/d/1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk/view?usp=sharing" target="_blank" class="card-link">▶ GCS_v2 Video</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
+<section class="sec sec-projects" id="projects">
+<div class="wrap">
+  <div class="sec-head">
+    <h2><span data-l="tr" lang="tr">Projeler</span><span data-l="en" lang="en">Projects</span></h2>
+    <div class="filters" role="group" aria-label="Filtre / Filter">
+      <button type="button" data-filter="" aria-pressed="true"><span data-l="tr" lang="tr">Tümü</span><span data-l="en" lang="en">All</span></button>
+<button type="button" data-filter="guidance" aria-pressed="false"><span data-l="tr" lang="tr">Güdüm algoritmaları</span><span data-l="en" lang="en">Guidance algorithms</span></button><button type="button" data-filter="game" aria-pressed="false"><span data-l="tr" lang="tr">Oyun geliştirme</span><span data-l="en" lang="en">Game development</span></button><button type="button" data-filter="cv" aria-pressed="false"><span data-l="tr" lang="tr">Bilgisayarlı görü</span><span data-l="en" lang="en">Computer vision</span></button><button type="button" data-filter="sim" aria-pressed="false"><span data-l="tr" lang="tr">Simülasyon</span><span data-l="en" lang="en">Simulation</span></button><button type="button" data-filter="gcs" aria-pressed="false"><span data-l="tr" lang="tr">Yer kontrol istasyonu</span><span data-l="en" lang="en">Ground control station</span></button>    </div>
   </div>
+
+  <article class="project " id="p1" data-cat="guidance">
+    <div class="p-media">
+      <button class="tile lead" type="button" data-kind="image" data-full="DivePhoto.png" data-cat="guidance" data-cap-tr="Autonomous Target Guidance and Guidance Algorithms" data-cap-en="Autonomous Target Guidance and Guidance Algorithms" aria-label="Autonomous Target Guidance and Guidance Algorithms">
+  <img src="DivePhoto.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+
+    </div>
+    <div class="p-text">
+      <h3><span data-l="tr" lang="tr">Otonom Hedefe Yönelim ve Güdüm Algoritmaları</span><span data-l="en" lang="en">Autonomous Target Guidance and Guidance Algorithms</span></h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Güdüm algoritmaları</span><span data-l="en" lang="en">Guidance algorithms</span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>FlightGear + ArduPilot SITL + JSBSim ortamında, Python/pymavlink kullanarak sabit kanatlı İHA için LOS ve ProNav tabanlı otonom hedef takip, yönelme ve hassas yaklaşma sistemi geliştirdim; FSM, hedef konum/hız kestirimi, PID optimizasyonu ve gerçek zamanlı UDP telemetrisi ile yaklaşma hassasiyetini 300-900 m’den 13-30 m seviyesine iyileştirdim.</p></div><div data-l="en" lang="en"><p>Developed an autonomous target tracking, guidance, and precision approach system for a fixed-wing UAV in FlightGear + ArduPilot SITL + JSBSim using Python/pymavlink, implementing LOS and ProNav guidance, FSM-based flight phases, target position/velocity prediction, PID optimization, and real-time UDP telemetry, improving approach accuracy from 300-900 m to 13-30 m.</p></div></div>
+<ul class="stack"><li>Python</li><li>FlightGear</li><li>MAVLink</li><li>Kamikaze</li><li>Guidance Algorithms</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">FlightGear + ArduPilot SITL + JSBSim simülasyon ortamında, sabit kanatlı bir İHA için otonom hedef tespiti, yönelme ve hassas yaklaşma manevraları gerçekleştiren bir kontrol sistemi geliştirdim; Python ve pymavlink ile CRUISE → ALIGN → ROLL_OUT → DIVE fazlarından oluşan bir durum makinesi (FSM) tasarladım.</span><span data-l="en" lang="en">Developed a control system for a fixed-wing UAV in a FlightGear + ArduPilot SITL + JSBSim simulation environment, enabling autonomous target detection, guidance, and precision approach maneuvers. Designed a Python/pymavlink-based Finite State Machine (FSM) consisting of CRUISE → ALIGN → ROLL_OUT → DIVE phases.</span></li><li><span data-l="tr" lang="tr">Line-of-Sight (LOS) tabanlı sürekli açı takibi ve Proportional Navigation (ProNav) güdüm algoritmalarını uyguladım; hedef hız tahmini ve gelecekteki konum kestirimi (lead-time prediction) ile kapanma hızına dayalı dinamik zamanlama geliştirdim.</span><span data-l="en" lang="en">Implemented continuous Line-of-Sight (LOS) angle tracking and Proportional Navigation (ProNav) guidance algorithms. Added target velocity estimation and lead-time prediction to enable dynamic timing based on closing velocity.</span></li><li><span data-l="tr" lang="tr">PID kontrolcülerdeki osilasyon problemlerini low-pass rate filtreleme ve faz-bazlı kazanç ayarlamalarıyla çözdüm; sabit hedefe yaklaşma hassasiyetini 300-900 m seviyesinden 13-30 m seviyesine indirdim.</span><span data-l="en" lang="en">Resolved PID controller oscillation issues through low-pass rate filtering and phase-based gain tuning, improving fixed-target approach accuracy from approximately 300-900 m to 13-30 m.</span></li><li><span data-l="tr" lang="tr">Telemetri veri akışını, ilk aşamadaki Telnet tabanlı senkron okumadan (~1Hz) FlightGear native UDP protokolüne geçirerek ~20Hz gerçek zamanlı, düşük gecikmeli hale getirdim.</span><span data-l="en" lang="en">Reworked the telemetry data pipeline from an initial Telnet-based synchronous approach (~1 Hz) to FlightGear&#39;s native UDP protocol, achieving approximately 20 Hz real-time communication with lower latency.</span></li><li><span data-l="tr" lang="tr">JSBSim uçuş dinamiği modelinde eksik aerodinamik stabilite türevlerini (Clp, Cmq, Cnr, Cmalpha, Clbeta, Cnbeta) tanımlayarak uçağın doğal kararlılığını sağladım; Euler açısı tekilliği, rudder-roll aerodinamik kuplajı ve LOS hesaplama tekilliği gibi kök nedenleri tespit edip feed-forward kompanzasyon ve kademeli kazanç geçişleriyle çözdüm.</span><span data-l="en" lang="en">Defined missing aerodynamic stability derivatives (Clp, Cmq, Cnr, Cmalpha, Clbeta, Cnbeta) in the JSBSim flight dynamics model to improve the aircraft&#39;s natural stability. Identified and addressed root causes including Euler-angle singularities, rudder-roll aerodynamic coupling, and LOS calculation singularities using feed-forward compensation and gradual gain transitions.</span></li><li><span data-l="tr" lang="tr">Blender&#39;da 3D hedef modeli hazırlayıp FlightGear AI senaryo sistemine entegre ettim; ArduPilot SITL parametre ve motor/frame konfigürasyonlarını (plane-jet frame, AUTOTUNE) uçuş performans hedeflerine göre optimize ettim.</span><span data-l="en" lang="en">Created a 3D target model in Blender and integrated it into FlightGear&#39;s AI scenario system. Optimized ArduPilot SITL parameters and engine/frame configurations, including the plane-jet frame and AUTOTUNE settings, based on flight performance requirements</span></li></ul></details>
+    </div>
+  </article>
+  <article class="project " id="p2" data-cat="game">
+    <div class="p-media">
+      <button class="tile lead" type="button" data-kind="image" data-full="princess-1.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
+  <img src="princess-1.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+
+      <div class="strip"><button class="tile " type="button" data-kind="image" data-full="princess-3.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
+  <img src="princess-3.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="princess-6.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
+  <img src="princess-6.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="princess-7.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
+  <img src="princess-7.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="https://drive.google.com/thumbnail?id=17KdYJvcWNk_I310wxm0IxMEBYleDxgHc&amp;sz=w1920" data-cat="game" data-cap-tr="Level-1 Image 2" data-cap-en="Level-1 Image 2" aria-label="Level-1 Image 2">
+  <img src="https://drive.google.com/thumbnail?id=17KdYJvcWNk_I310wxm0IxMEBYleDxgHc&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="https://drive.google.com/thumbnail?id=1OEkz9aKLS9HsZ8KvumzSqwQfZff9JwTZ&amp;sz=w1920" data-cat="game" data-cap-tr="Level-1 Image 4" data-cap-en="Level-1 Image 4" aria-label="Level-1 Image 4">
+  <img src="https://drive.google.com/thumbnail?id=1OEkz9aKLS9HsZ8KvumzSqwQfZff9JwTZ&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="https://drive.google.com/thumbnail?id=1XgEKH1cRRaUOvir0fk-nlZR7UEEneSm2&amp;sz=w1920" data-cat="game" data-cap-tr="Level-1 Image 5" data-cap-en="Level-1 Image 5" aria-label="Level-1 Image 5">
+  <img src="https://drive.google.com/thumbnail?id=1XgEKH1cRRaUOvir0fk-nlZR7UEEneSm2&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+</div>
+    </div>
+    <div class="p-text">
+      <h3>Princess (2D Metroidvania)</h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Oyun geliştirme</span><span data-l="en" lang="en">Game development</span> <span class="badge"><span data-l="tr" lang="tr">Geliştiriliyor</span><span data-l="en" lang="en">In development</span></span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>Unity 6 ve C# kullanarak baştan sona geliştirmekte olduğum, pixel art tarzında 2D metroidvania platform oyunu. Proje; çift zıplama, sınırlı şarjlı dash, duvar kayma/zıplama ve yönlü parry sistemi gibi tam donanımlı bir hareket/kombat mimarisi üzerine kurulmuştur. Oyun, kraliçesi tarafından karanlığa sürüklenmiş büyülü bir krallıkta geçiyor: Kötü Kraliçe, prensesin anılarını parça parça kırıp dünyaya saçmış. Oyuncu orman, kristal mağaralar, mahzen ve son olarak saray bölümlerinde ilerleyerek bu anı parçalarını (shard) topluyor; her parça toplandığında bir fotoğraf bulmaca gibi yavaşça açılıyor. Dört bölümün her birinde farklı saldırı paternlerine sahip, faz geçişli mini boss&#39;lar bulunuyor; oyun, Saray&#39;da Kötü Kraliçe ile final boss savaşında doruğa ulaşıyor. Prenses tüm bölümleri ve Kraliçe&#39;yi yenerse, hayatının aşkını ruhlar aleminden geri kazanıyor.</p></div><div data-l="en" lang="en"><p>A fully self-developed 2D pixel-art metroidvania platformer built in Unity 6 with C#. The project features a complete movement and combat architecture: double jump, charge-based dash, wall slide/wall jump, and a directional parry system. The story follows a princess in an enchanted kingdom corrupted by a Dark Queen, who has shattered the princess&#39;s memories and scattered them across the world. The player progresses through four distinct regions (an enchanted forest, crystal caves, an underground crypt, and a final palace), collecting memory shards that gradually reveal a fragmented photograph puzzle as more pieces are found. Each region ends with a multi-phase mini-boss with unique attack patterns, culminating in a final showdown with the Dark Queen herself in the palace. If the princess overcomes every region and defeats the Queen, she reclaims the love of her life from the realm of spirits.</p></div></div>
+<ul class="stack"><li>Unity 6</li><li>C#</li><li>New Input System</li><li>Cinemachine</li><li>2D Animation</li><li>Tilemap</li><li>JSON Save System</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">Çift zıplama, coyote-time/jump-buffer destekli zıplama sistemi</span><span data-l="en" lang="en">Double jump with coyote-time and jump-buffer support</span></li><li><span data-l="tr" lang="tr">Şarj tabanlı dash sistemi (sınırlı kullanım, checkpoint/boss odasında yenilenir)</span><span data-l="en" lang="en">Charge-based dash system (limited uses, refilled at checkpoints/boss arenas)</span></li><li><span data-l="tr" lang="tr">Duvar kayma, duvar zıplama ve yönlü kılıç/parry kombat mekaniği</span><span data-l="en" lang="en">Wall slide, wall jump, and directional sword/parry combat mechanics</span></li><li><span data-l="tr" lang="tr">Faz geçişli, her biri farklı saldırı paternine sahip boss mimarisi (BossBase abstract sistem)</span><span data-l="en" lang="en">Phase-transition boss architecture with unique attack patterns per boss (abstract BossBase system)</span></li><li><span data-l="tr" lang="tr">Animator tabanlı düşman yapay zekası: devriye, uçan ve menzilli düşman tipleri</span><span data-l="en" lang="en">Animator-driven enemy AI: patrol, flying, and ranged enemy archetypes</span></li><li><span data-l="tr" lang="tr">Parça toplama tabanlı anı/fotoğraf bulmaca sistemi (Journal UI ile görüntülenir)</span><span data-l="en" lang="en">Shard-collection memory/photo puzzle system (viewable via in-game Journal UI)</span></li><li><span data-l="tr" lang="tr">JSON tabanlı çoklu slot kayıt/yükleme sistemi (GameManager + SaveSystem)</span><span data-l="en" lang="en">JSON-based multi-slot save/load system (GameManager + SaveSystem)</span></li><li><span data-l="tr" lang="tr">Yerçekimi ters çevirme bölgeleri, basınç düğmesi ve nesne taşıma bulmacaları</span><span data-l="en" lang="en">Gravity-flip zones, pressure-plate puzzles, and pickup/carry object mechanics</span></li><li><span data-l="tr" lang="tr">Cinemachine ile sinematik açılış zoom&#39;u ve takip kamerası</span><span data-l="en" lang="en">Cinemachine-driven cinematic intro zoom and follow camera</span></li><li><span data-l="tr" lang="tr">Tilemap tabanlı seviye tasarımı ve katmanlı parallax arka plan sistemi</span><span data-l="en" lang="en">Tilemap-based level design with layered parallax background system</span></li><li><span data-l="tr" lang="tr">Hasar veren zeminler, hareketli platformlar ve hasar sayısı (damage number) UI&#39;ı</span><span data-l="en" lang="en">Hazard zones, moving platforms, and floating damage number UI</span></li></ul></details>
+    </div>
+  </article>
+  <article class="project " id="p3" data-cat="game">
+    <div class="p-media">
+      <button class="tile lead" type="button" data-kind="image" data-full="carwash-1.png" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-1.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+
+      <div class="strip"><button class="tile " type="button" data-kind="image" data-full="carwash-2.png" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-2.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="carwash-3.png" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-3.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="carwash-4.png" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-4.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="carwash-5.jpeg" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-5.jpeg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl/preview" data-cat="game" data-cap-tr="Car Wash Demo Video" data-cap-en="Car Wash Demo Video" aria-label="Car Wash Demo Video">
+  <img src="https://drive.google.com/thumbnail?id=1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1C3eIg3MGQMid6v3RbBlvzt2A2D4Xwtu2/preview" data-cat="game" data-cap-tr="Car Paint Demo Video 2" data-cap-en="Car Paint Demo Video 2" aria-label="Car Paint Demo Video 2">
+  <img src="https://drive.google.com/thumbnail?id=1C3eIg3MGQMid6v3RbBlvzt2A2D4Xwtu2&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+</div>
+    </div>
+    <div class="p-text">
+      <h3><span data-l="tr" lang="tr">Araba Yıkama Simülasyonu</span><span data-l="en" lang="en">Car Wash Simulation</span></h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Oyun geliştirme</span><span data-l="en" lang="en">Game development</span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>Unity &amp; C# kullanarak geliştirdiğim araba yıkama simülasyon projesinde yalnızca mekanik implementasyon değil, aynı zamanda oynanış tasarımı ve sistem mimarisi geliştirme süreçleri üzerinde de çalışıyorum. Proje; dinamik kirlenme simülasyonu, fizik tabanlı araç davranışı ve görev odaklı interaktif oyun akışı üzerine kurulmuştur. Oyuncu ilerleme sistemi, mahalle/çevre tasarımı ve karaktere bağlı görev yapısı aşamalı olarak geliştirilmektedir.</p></div><div data-l="en" lang="en"><p>A car wash simulation game developed using Unity &amp; C#. Beyond mechanical implementation, I focus on gameplay architecture and system-level design. The project is built on dynamic dirt simulation, physics-based vehicle behavior, and mission-oriented interactive gameplay flow. Environment design (neighborhood areas), character-based task structures, and progression mechanics are being developed iteratively.</p></div></div>
+<ul class="stack"><li>Unity</li><li>C#</li><li>Shader Graph</li><li>RenderTexture</li><li>Physics</li><li>Particle System</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">RenderTexture + UV haritalama ile prosedürel kir sistemi</span><span data-l="en" lang="en">Procedural dirt system using RenderTexture and UV mapping</span></li><li><span data-l="tr" lang="tr">Shader Graph ile kir maskesi ve köpük katmanı materyal tasarımı</span><span data-l="en" lang="en">Shader Graph-based dirt mask and foam layer material design</span></li><li><span data-l="tr" lang="tr">Mouse ivmesi tabanlı temizlik mekaniği</span><span data-l="en" lang="en">Mouse acceleration-based cleaning mechanic</span></li><li><span data-l="tr" lang="tr">WheelCollider ile fizik tabanlı araç hareket modeli</span><span data-l="en" lang="en">Physics-driven vehicle movement using WheelCollider</span></li><li><span data-l="tr" lang="tr">Hıza bağlı dinamik kirlenme ve su efektleri</span><span data-l="en" lang="en">Speed-dependent dynamic dirt accumulation and water effects</span></li><li><span data-l="tr" lang="tr">Line Renderer + Particle System ile su akış simülasyonu</span><span data-l="en" lang="en">Water flow simulation using Line Renderer and Particle System</span></li><li><span data-l="tr" lang="tr">Multi-vehicle destekli bağımsız DirtController mimarisi</span><span data-l="en" lang="en">Independent DirtController architecture supporting multiple vehicles</span></li></ul></details>
+    </div>
+  </article>
+  <article class="project no-media" id="p4" data-cat="game">
+    <div class="p-text">
+      <h3><span data-l="tr" lang="tr">2D Parkur Oyunu</span><span data-l="en" lang="en">2D Platformer Game</span></h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Oyun geliştirme</span><span data-l="en" lang="en">Game development</span> <span class="badge"><span data-l="tr" lang="tr">Geliştiriliyor</span><span data-l="en" lang="en">In development</span></span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>Unity &amp; C# kullanarak geliştirdiğim 2D parkur oyunu, temel oynanış mekaniklerinin tasarımı ve prototipleme sürecine odaklanmaktadır. Proje kapsamında çift zıplama (double jump) mekaniği, nesne fırlatma tabanlı etkileşim sistemi ve bölüm geçişlerini sağlayan portal yapısı geliştirilmiştir. Proje, tam ölçekli üretim aşamasına ulaşmamış olup gameplay mekanik araştırma çalışması olarak ilerletilmektedir.</p></div><div data-l="en" lang="en"><p>A 2D platformer prototype developed with Unity &amp; C#. The project focuses on core gameplay mechanic design and prototyping. Features include double jump movement, projectile-based interaction system, and portal-based level transitions. The project has not reached full production scale and is currently treated as a gameplay mechanics research implementation.</p></div></div>
+<ul class="stack"><li>Unity</li><li>C#</li><li>2D Physics</li><li>Gameplay Programming</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">Double jump karakter hareket mekaniği</span><span data-l="en" lang="en">Double jump character movement mechanic</span></li><li><span data-l="tr" lang="tr">Nesne fırlatma tabanlı etkileşim sistemi</span><span data-l="en" lang="en">Projectile-based interaction system</span></li><li><span data-l="tr" lang="tr">Bölümler arası portal geçiş sistemi</span><span data-l="en" lang="en">Portal-based level transition system</span></li><li><span data-l="tr" lang="tr">Temel platformer fizik kontrol algoritması</span><span data-l="en" lang="en">Basic platformer physics control logic</span></li></ul></details>
+    </div>
+  </article>
+  <article class="project " id="p5" data-cat="cv">
+    <div class="p-media">
+      <button class="tile lead" type="button" data-kind="image" data-full="object-tracknig.png" data-cat="cv" data-cap-tr="Real-time Object Detection &amp; Tracking, YOLOv8" data-cap-en="Real-time Object Detection &amp; Tracking, YOLOv8" aria-label="Real-time Object Detection &amp; Tracking, YOLOv8">
+  <img src="object-tracknig.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+
+      <div class="strip"><button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9/preview" data-cat="cv" data-cap-tr="Tank-Plane-Human Detecting + Tracking" data-cap-en="Tank-Plane-Human Detecting + Tracking" aria-label="Tank-Plane-Human Detecting + Tracking">
+  <img src="https://drive.google.com/thumbnail?id=1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1z67UuzHLYBQu-Tm9FbC7kFJR6uqDyyEA/preview" data-cat="cv" data-cap-tr="Crowded Road Detecting + Tracking" data-cap-en="Crowded Road Detecting + Tracking" aria-label="Crowded Road Detecting + Tracking">
+  <img src="https://drive.google.com/thumbnail?id=1z67UuzHLYBQu-Tm9FbC7kFJR6uqDyyEA&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1wEhZxV3zJNh2LcVheD0E4jXZeDYmK-0R/preview" data-cat="cv" data-cap-tr="Jet Detecting + Tracking" data-cap-en="Jet Detecting + Tracking" aria-label="Jet Detecting + Tracking">
+  <img src="https://drive.google.com/thumbnail?id=1wEhZxV3zJNh2LcVheD0E4jXZeDYmK-0R&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1pu5R4JCZ0dSeaUaWZR2txzXBmn7RFV_d/preview" data-cat="cv" data-cap-tr="Birdview Detecting + Tracking" data-cap-en="Birdview Detecting + Tracking" aria-label="Birdview Detecting + Tracking">
+  <img src="https://drive.google.com/thumbnail?id=1pu5R4JCZ0dSeaUaWZR2txzXBmn7RFV_d&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1b39yQakvHHEDPGP2jsblenWo4SmjxeaP/preview" data-cat="cv" data-cap-tr="Car Traffic Detecting + Tracking" data-cap-en="Car Traffic Detecting + Tracking" aria-label="Car Traffic Detecting + Tracking">
+  <img src="https://drive.google.com/thumbnail?id=1b39yQakvHHEDPGP2jsblenWo4SmjxeaP&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1DrHOThptEQtadYqsqH3jXUZSxmmRanYV/preview" data-cat="cv" data-cap-tr="Airport Detecting + Tracking" data-cap-en="Airport Detecting + Tracking" aria-label="Airport Detecting + Tracking">
+  <img src="https://drive.google.com/thumbnail?id=1DrHOThptEQtadYqsqH3jXUZSxmmRanYV&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1AIouRP_DvyBLONqvtkbTzuXztQNgsqjB/preview" data-cat="cv" data-cap-tr="Fire &amp; Jets Detecting + Tracking" data-cap-en="Fire &amp; Jets Detecting + Tracking" aria-label="Fire &amp; Jets Detecting + Tracking">
+  <img src="https://drive.google.com/thumbnail?id=1AIouRP_DvyBLONqvtkbTzuXztQNgsqjB&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+</div>
+    </div>
+    <div class="p-text">
+      <h3><span data-l="tr" lang="tr">Gerçek Zamanlı Tespit &amp; Takip</span><span data-l="en" lang="en">Real-time Detection &amp; Tracking</span></h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Bilgisayarlı görü</span><span data-l="en" lang="en">Computer vision</span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>YOLOv5/v7/v8/v11 tabanlı nesne tespiti ve takip sistemi. Sabit kanatlı İHA görevlerinde gerçek zamanlı hedef tanıma ve MAVLink tabanlı GCS entegrasyonu.</p></div><div data-l="en" lang="en"><p>Object detection and tracking based on YOLOv5/v7/v8/v11. Real-time target recognition in fixed-wing UAV missions, integrated with MAVLink-based GCS.</p></div></div>
+<ul class="stack"><li>Python</li><li>C++</li><li>YOLOv5/v8/v11</li><li>OpenCV</li><li>MAVLink</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">Veri seti toplama, etiketleme ve model eğitimi yönetimi</span><span data-l="en" lang="en">Dataset collection, labeling, and model training management</span></li><li><span data-l="tr" lang="tr">OpenCV ile gerçek zamanlı video akışı üzerinde nesne takibi</span><span data-l="en" lang="en">Real-time object tracking on live video stream with OpenCV</span></li><li><span data-l="tr" lang="tr">YOLO modellerinin MAVLink tabanlı GCS&#39;e entegrasyonu</span><span data-l="en" lang="en">Integration of YOLO models into MAVLink-based GCS</span></li><li><span data-l="tr" lang="tr">Otonom görev değişimi ve hedef önceliklendirme modülü</span><span data-l="en" lang="en">Autonomous mission switching and target prioritization module</span></li></ul></details>
+    </div>
+  </article>
+  <article class="project " id="p6" data-cat="sim">
+    <div class="p-media">
+      <button class="tile lead" type="button" data-kind="image" data-full="flightgear%2Bsitl.png" data-cat="sim" data-cap-tr="FlightGear + ArduPilot SITL Simulation" data-cap-en="FlightGear + ArduPilot SITL Simulation" aria-label="FlightGear + ArduPilot SITL Simulation">
+  <img src="flightgear%2Bsitl.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+
+      <div class="strip"><button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy/preview" data-cat="sim" data-cap-tr="FlightGear + ArduPlane + YOLO Video" data-cap-en="FlightGear + ArduPlane + YOLO Video" aria-label="FlightGear + ArduPlane + YOLO Video">
+  <img src="https://drive.google.com/thumbnail?id=1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+</div>
+    </div>
+    <div class="p-text">
+      <h3><span data-l="tr" lang="tr">SITL Simülasyon Test Ortamı</span><span data-l="en" lang="en">SITL Simulation Testbed</span></h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Simülasyon</span><span data-l="en" lang="en">Simulation</span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>ArduPilot + FlightGear / JSBSim ortamında sabit kanatlı İHA için SITL simülasyon test ortamı. Flight Termination Algorithm (FTA) tasarımı ve otonom senaryo yürütme.</p></div><div data-l="en" lang="en"><p>SITL simulation testbed for fixed-wing UAVs using ArduPilot + FlightGear / JSBSim. Flight Termination Algorithm (FTA) design and autonomous scenario execution.</p></div></div>
+<ul class="stack"><li>ArduPilot</li><li>FlightGear</li><li>JSBSim</li><li>MAVLink</li><li>Python</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">ArduPilot + FlightGear / JSBSim /SITL testleri</span><span data-l="en" lang="en">ArduPilot + FlightGear / JSBSim / SITL testing</span></li><li><span data-l="tr" lang="tr">Flight Termination Algorithm (FTA) tasarımı ve doğrulaması</span><span data-l="en" lang="en">Flight Termination Algorithm (FTA) design and validation</span></li><li><span data-l="tr" lang="tr">MAVLink protokolüyle GCS ile uçuş kontrolcüsü arasında veri akışı</span><span data-l="en" lang="en">Data flow management between the GCS and flight controller via MAVLink</span></li><li><span data-l="tr" lang="tr">Otonom görev senaryoları ve kontrol kaybı simülasyonu</span><span data-l="en" lang="en">Autonomous mission scenarios and control loss simulation</span></li></ul></details>
+    </div>
+  </article>
+  <article class="project " id="p7" data-cat="sim">
+    <div class="p-media">
+      <button class="tile lead" type="button" data-kind="image" data-full="gazebo.png" data-cat="sim" data-cap-tr="PX4 + Gazebo + ROS Simulation Testbed" data-cap-en="PX4 + Gazebo + ROS Simulation Testbed" aria-label="PX4 + Gazebo + ROS Simulation Testbed">
+  <img src="gazebo.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+
+      <div class="strip"><button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON/preview" data-cat="sim" data-cap-tr="Gazebo + ROS + YOLO Test Video" data-cap-en="Gazebo + ROS + YOLO Test Video" aria-label="Gazebo + ROS + YOLO Test Video">
+  <img src="https://drive.google.com/thumbnail?id=1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+</div>
+    </div>
+    <div class="p-text">
+      <h3><span data-l="tr" lang="tr">PX4 &amp; Gazebo Simülasyonu</span><span data-l="en" lang="en">PX4 &amp; Gazebo Simulation</span></h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Simülasyon</span><span data-l="en" lang="en">Simulation</span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>PX4 + Gazebo + ROS entegrasyonu ile donanım/sensör simülasyonları. IMU, GPS, barometre, lidar ve kamera modellemesi; görüntü akışı üzerinde YOLO entegrasyonu.</p></div><div data-l="en" lang="en"><p>Hardware/sensor simulations via PX4 + Gazebo + ROS integration. IMU, GPS, barometer, lidar and camera modeling; YOLO integration over live image stream.</p></div></div>
+<ul class="stack"><li>PX4</li><li>Gazebo</li><li>ROS</li><li>MAVLink</li><li>OpenCV</li><li>YOLO</li><li>Linux</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">PX4 + Gazebo + ROS entegrasyonu: donanım/sensör simülasyonları</span><span data-l="en" lang="en">PX4 + Gazebo integration: hardware/sensor simulations</span></li><li><span data-l="tr" lang="tr">IMU, GPS, barometre, lidar sensör modelleriyle sistem testleri</span><span data-l="en" lang="en">System tests with IMU, GPS, barometer, lidar sensor models</span></li><li><span data-l="tr" lang="tr">Kamera → OpenCV işleme → YOLO tespiti pipeline</span><span data-l="en" lang="en">Camera integration → OpenCV processing → YOLO detection pipeline</span></li><li><span data-l="tr" lang="tr">Deterministik sensör arayüzleri: arıza enjeksiyonu izole</span><span data-l="en" lang="en">Deterministic sensor interfaces: fault injection fully isolated</span></li></ul></details>
+    </div>
+  </article>
+  <article class="project " id="p8" data-cat="gcs">
+    <div class="p-media">
+      <button class="tile lead" type="button" data-kind="image" data-full="ULTIMATE_COMBO.png" data-cat="gcs" data-cap-tr="GCS: Real-time Video + AI Inference Interface" data-cap-en="GCS: Real-time Video + AI Inference Interface" aria-label="GCS: Real-time Video + AI Inference Interface">
+  <img src="ULTIMATE_COMBO.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+
+      <div class="strip"><button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls/preview" data-cat="gcs" data-cap-tr="GCS_v1 Video" data-cap-en="GCS_v1 Video" aria-label="GCS_v1 Video">
+  <img src="https://drive.google.com/thumbnail?id=1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk/preview" data-cat="gcs" data-cap-tr="GCS_v2 Video" data-cap-en="GCS_v2 Video" aria-label="GCS_v2 Video">
+  <img src="https://drive.google.com/thumbnail?id=1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+</div>
+    </div>
+    <div class="p-text">
+      <h3><span data-l="tr" lang="tr">Gerçek Zamanlı Video + AI Destekli GCS Yazılımı</span><span data-l="en" lang="en">GCS with Real-time Video + AI Inference</span></h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Yer kontrol istasyonu</span><span data-l="en" lang="en">Ground control station</span> <span class="badge"><span data-l="tr" lang="tr">Geliştiriliyor</span><span data-l="en" lang="en">In development</span></span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>Qt ve C++ tabanlı, modüler hibrit mimarili (C++ / Python / QML) profesyonel GCS uygulaması. Canlı video akışı, AI tabanlı nesne takibi ve MAVLink üzerinden çift yönlü komut/telemetri yönetimi.</p></div><div data-l="en" lang="en"><p>Professional GCS built on Qt and C++ with a modular hybrid architecture (C++ / Python / QML). Live video streaming, AI-based object tracking, and bidirectional command/telemetry management via MAVLink.</p></div></div>
+<ul class="stack"><li>C++</li><li>Python</li><li>Qt / QML</li><li>GStreamer / FFmpeg</li><li>YOLO</li><li>MAVLink</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">Canlı video akışı + YOLO tabanlı gerçek zamanlı nesne tespiti</span><span data-l="en" lang="en">Live video stream + YOLO-based real-time object detection</span></li><li><span data-l="tr" lang="tr">Kayıtlı video analizi ve geçmiş uçuş verisi incelemesi</span><span data-l="en" lang="en">Recorded video analysis and historical flight data review</span></li><li><span data-l="tr" lang="tr">İHA komut arayüzü: görev planlama ve otonom/manuel komut</span><span data-l="en" lang="en">UAV command interface: mission planning and autonomous/manual commands</span></li><li><span data-l="tr" lang="tr">MAVLink çift yönlü: telemetri + kontrol sinyalleri</span><span data-l="en" lang="en">Bidirectional MAVLink: telemetry + control signal management</span></li><li><span data-l="tr" lang="tr">Comms / video / inference / UI thread&#39;leri birbirinden izole</span><span data-l="en" lang="en">Comms / video / inference / UI threads fully isolated</span></li><li><span data-l="tr" lang="tr">Backpressure stratejisi: inference kuyruğu dolsa da UI responsive</span><span data-l="en" lang="en">Backpressure strategy: UI stays responsive even under inference load</span></li><li><span data-l="tr" lang="tr">Modüler mimari: C++ core + Python AI + QML arayüz</span><span data-l="en" lang="en">Modular architecture: C++ core + Python AI + QML interface</span></li></ul></details>
+    </div>
+  </article>
+
+</div>
 </section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="section-num">02</span>
-      <h2 class="section-title">
-        <span data-tr>Yetenekler</span>
-        <span data-en>Skills</span>
-      </h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-block fade-in">
-        <div class="skill-block-title">
-          <div class="skill-block-icon icon-cyan"></div>
-          <span data-tr>Programlama &amp; Yazılım Mühendisliği</span>
-          <span data-en>Programming &amp; Software Engineering</span>
-        </div>
-        <ul class="skill-list">
-          <li>C++ · C# · Python · Java · Ruby</li>
-          <li><span data-tr>Veri yapıları &amp; algoritmalar</span><span data-en>Data structures &amp; algorithms</span></li>
-          <li><span data-tr>Eşzamanlılık ve çok iş parçacığı</span><span data-en>Concurrency and multithreading</span></li>
-          <li><span data-tr>Ağ temelleri (UDP / TCP)</span><span data-en>Networking fundamentals (UDP / TCP)</span></li>
-          <li><span data-tr>Test: birim/entegrasyon · profiling · hata ayıklama</span><span data-en>Testing: unit/integration · profiling · debugging</span></li>
-          <li>Microsoft SQL Server</li>
-        </ul>
-      </div>
-      <div class="skill-block fade-in">
-        <div class="skill-block-title">
-          <div class="skill-block-icon icon-purple"></div>
-          <span data-tr>Yapay Zeka &amp; Bilgisayarlı Görü</span>
-          <span data-en>AI &amp; Computer Vision</span>
-        </div>
-        <ul class="skill-list">
-          <li><span data-tr>OpenCV — görüntü işleme, maskeleme, video akışı</span><span data-en>OpenCV — image processing, masking, video stream</span></li>
-          <li><span data-tr>YOLOv5/v7/v8/v11 nesne tespiti pipeline</span><span data-en>YOLOv5/v7/v8/v11 object detection pipeline</span></li>
-          <li><span data-tr>Veri seti toplama, etiketleme, model eğitimi</span><span data-en>Dataset collection, labeling, model training</span></li>
-          <li>Scikit-learn · Zemberek NLP</li>
-          <li><span data-tr>Gerçek zamanlı inference: MAVLink entegrasyonu</span><span data-en>Real-time inference: MAVLink integration</span></li>
-          <li><span data-tr>Metrikler: precision/recall · gecikme · FPS</span><span data-en>Metrics: precision/recall · latency · FPS</span></li>
-        </ul>
-      </div>
-      <div class="skill-block fade-in">
-        <div class="skill-block-title">
-          <div class="skill-block-icon icon-green"></div>
-          <span data-tr>Simülasyon &amp; Kontrol Sistemleri</span>
-          <span data-en>Simulation &amp; Control Systems</span>
-        </div>
-        <ul class="skill-list">
-          <li>ArduPilot · PX4 · Gazebo · ROS</li>
-          <li>FlightGear · JSBSim</li>
-          <li>SITL architectures</li>
-          <li>MAVLink · MissionPlanner</li>
-          <li>Guidance Algorithms</li>
-          <li><span data-tr>Uçuş Sonlandırma Algoritması (FTA)</span><span data-en>Flight Termination Algorithm (FTA)</span></li>
-          <li><span data-tr>Telemetri ve log analizi</span><span data-en>Telemetry and log analysis</span></li>
-        </ul>
-      </div>
-      <div class="skill-block fade-in">
-        <div class="skill-block-title">
-          <div class="skill-block-icon icon-orange"></div>
-          <span data-tr>Oyun Geliştirme</span>
-          <span data-en>Game Development</span>
-        </div>
-        <ul class="skill-list">
-          <li><span data-tr>Unity motoru — oynanış sistemleri &amp; motor mantığı</span><span data-en>Unity engine — gameplay systems &amp; engine logic</span></li>
-          <li><span data-tr>Shader Graph — özel materyal geliştirme</span><span data-en>Shader Graph — custom material development</span></li>
-          <li><span data-tr>Fizik entegrasyonu</span><span data-en>Physics integration</span></li>
-          <li><span data-tr>RenderTexture tabanlı dinamik sistemler</span><span data-en>RenderTexture-based dynamic systems</span></li>
-          <li><span data-tr>Performans optimizasyonu ve profiling</span><span data-en>Performance optimization and profiling</span></li>
-        </ul>
-      </div>
-        <div class="skill-block fade-in" style="grid-column: 1 / -1;">
-        <div class="skill-block-title">
-          <div class="skill-block-icon icon-red"></div>
-          <span data-tr>Diller</span>
-          <span data-en>Languages</span>
-        </div>
-        <ul class="skill-list">
-          <li><span data-tr>İngilizce · B2</span><span data-en>English · B2</span></li>
-          <li><span data-tr>Almanca · A1</span><span data-en>German · A1</span></li>
-          <li><span data-tr>Japonca · A1</span><span data-en>Japanese · A1</span></li>
-        </ul>
-      </div>
-      <div class="skill-block fade-in" style="grid-column: 1 / -1;">
-        <div class="skill-block-title">
-          <div class="skill-block-icon icon-pink"></div>
-          <span data-tr>Araçlar &amp; Framework'ler</span>
-          <span data-en>Tools &amp; Frameworks</span>
-        </div>
-        <ul class="skill-list" style="display:grid;grid-template-columns:repeat(3,1fr);">
-          <li>Git · CMake · Docker</li>
-          <li>GStreamer · FFmpeg</li>
-          <li>Qt / QML · PyQt5/6</li>
-          <li>Linux · Android Studio</li>
-          <li>Wireshark · Contiki</li>
-          <li>BeautifulSoup · Tkinter</li>
-          <li>JADX-GUI · MS Office</li>
-          <li>MissionPlanner · FlightGear</li>
-        </ul>
-      </div>
-    </div>
+<section class="sec sec-skills" id="skills">
+<div class="wrap">
+  <div class="sec-head">
+    <h2><span data-l="tr" lang="tr">Yetenekler</span><span data-l="en" lang="en">Skills</span></h2>
   </div>
+
+  <dl class="skills">
+    <div><dt><span data-l="tr" lang="tr">Programlama &amp; Yazılım Mühendisliği</span><span data-l="en" lang="en">Programming &amp; Software Engineering</span></dt><dd><ul><li>C++ · C# · Python · Java · Ruby</li><li><span data-l="tr" lang="tr">Veri yapıları &amp; algoritmalar</span><span data-l="en" lang="en">Data structures &amp; algorithms</span></li><li><span data-l="tr" lang="tr">Eşzamanlılık ve çok iş parçacığı</span><span data-l="en" lang="en">Concurrency and multithreading</span></li><li><span data-l="tr" lang="tr">Ağ temelleri (UDP / TCP)</span><span data-l="en" lang="en">Networking fundamentals (UDP / TCP)</span></li><li><span data-l="tr" lang="tr">Test: birim/entegrasyon · profiling · hata ayıklama</span><span data-l="en" lang="en">Testing: unit/integration · profiling · debugging</span></li><li>Microsoft SQL Server</li></ul></dd></div>
+    <div><dt><span data-l="tr" lang="tr">Yapay Zeka &amp; Bilgisayarlı Görü</span><span data-l="en" lang="en">AI &amp; Computer Vision</span></dt><dd><ul><li><span data-l="tr" lang="tr">OpenCV: görüntü işleme, maskeleme, video akışı</span><span data-l="en" lang="en">OpenCV: image processing, masking, video stream</span></li><li><span data-l="tr" lang="tr">YOLOv5/v7/v8/v11 nesne tespiti pipeline</span><span data-l="en" lang="en">YOLOv5/v7/v8/v11 object detection pipeline</span></li><li><span data-l="tr" lang="tr">Veri seti toplama, etiketleme, model eğitimi</span><span data-l="en" lang="en">Dataset collection, labeling, model training</span></li><li>Scikit-learn · Zemberek NLP</li><li><span data-l="tr" lang="tr">Gerçek zamanlı inference: MAVLink entegrasyonu</span><span data-l="en" lang="en">Real-time inference: MAVLink integration</span></li><li><span data-l="tr" lang="tr">Metrikler: precision/recall · gecikme · FPS</span><span data-l="en" lang="en">Metrics: precision/recall · latency · FPS</span></li></ul></dd></div>
+    <div><dt><span data-l="tr" lang="tr">Simülasyon &amp; Kontrol Sistemleri</span><span data-l="en" lang="en">Simulation &amp; Control Systems</span></dt><dd><ul><li>ArduPilot · PX4 · Gazebo · ROS</li><li>FlightGear · JSBSim</li><li>SITL architectures</li><li>MAVLink · MissionPlanner</li><li>Guidance Algorithms</li><li><span data-l="tr" lang="tr">Uçuş Sonlandırma Algoritması (FTA)</span><span data-l="en" lang="en">Flight Termination Algorithm (FTA)</span></li><li><span data-l="tr" lang="tr">Telemetri ve log analizi</span><span data-l="en" lang="en">Telemetry and log analysis</span></li></ul></dd></div>
+    <div><dt><span data-l="tr" lang="tr">Oyun Geliştirme</span><span data-l="en" lang="en">Game Development</span></dt><dd><ul><li><span data-l="tr" lang="tr">Unity motoru: oynanış sistemleri &amp; motor mantığı</span><span data-l="en" lang="en">Unity engine: gameplay systems &amp; engine logic</span></li><li><span data-l="tr" lang="tr">Shader Graph: özel materyal geliştirme</span><span data-l="en" lang="en">Shader Graph: custom material development</span></li><li><span data-l="tr" lang="tr">Fizik entegrasyonu</span><span data-l="en" lang="en">Physics integration</span></li><li><span data-l="tr" lang="tr">RenderTexture tabanlı dinamik sistemler</span><span data-l="en" lang="en">RenderTexture-based dynamic systems</span></li><li><span data-l="tr" lang="tr">Performans optimizasyonu ve profiling</span><span data-l="en" lang="en">Performance optimization and profiling</span></li></ul></dd></div>
+    <div><dt><span data-l="tr" lang="tr">Diller</span><span data-l="en" lang="en">Languages</span></dt><dd><ul><li><span data-l="tr" lang="tr">İngilizce · B2</span><span data-l="en" lang="en">English · B2</span></li><li><span data-l="tr" lang="tr">Almanca · A1</span><span data-l="en" lang="en">German · A1</span></li><li><span data-l="tr" lang="tr">Japonca · A1</span><span data-l="en" lang="en">Japanese · A1</span></li></ul></dd></div>
+    <div><dt><span data-l="tr" lang="tr">Araçlar &amp; Framework&#39;ler</span><span data-l="en" lang="en">Tools &amp; Frameworks</span></dt><dd><ul><li>Git · CMake · Docker</li><li>GStreamer · FFmpeg</li><li>Qt / QML · PyQt5/6</li><li>Linux · Android Studio</li><li>Wireshark · Contiki</li><li>BeautifulSoup · Tkinter</li><li>JADX-GUI · MS Office</li><li>MissionPlanner · FlightGear</li></ul></dd></div>
+  </dl>
+
+</div>
 </section>
-
-<!-- VISION -->
-<section id="vision">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="section-num">03</span>
-      <h2 class="section-title">
-        <span data-tr>Vizyon</span>
-        <span data-en>Vision</span>
-      </h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="philosophy-grid">
-      <div class="phil-card fade-in">
-        <div class="phil-label"><span data-tr>Amaç</span><span data-en>Purpose</span></div>
-        <p class="phil-text" data-tr>Zaman ve kaynak yönetimi benim için yalnızca teknik bir gereklilik değil, bir çalışma prensibi. Çocukluğumdan beri oyun oynarken hep “bu sistem nasıl çalışıyor?” sorusunu sordum. Bugün ise sadece anlamakla yetinmiyor, kendi sistemlerimi tasarlıyor ve fikirlerimi çalışan ürünlere dönüştürüyorum.</p>
-        <p class="phil-text" data-en>Time and resource management are not just technical requirements for me; they are core working principles. Since childhood, whenever I played games, I kept asking myself, “How does this system work?” Today, I no longer stop at understanding systems — I design my own and turn ideas into working products.</p>
-      </div>
-      <div class="phil-card fade-in">
-        <div class="phil-label"><span data-tr>Güvenilirlik</span><span data-en>Reliability</span></div>
-        <p class="phil-text" data-tr>Disiplinli çalışmayı temel ilke olarak görürüm. Varsayımlar yerine test edilmiş sonuçları tercih ederim. Açık arayüzler, net veri akışı ve tekrar üretilebilir test senaryoları benim için standarttır. Bir sistemin davranışı sürpriz değil, ölçülebilir ve öngörülebilir olmalıdır.</p>
-        <p class="phil-text" data-en>I treat discipline as a fundamental principle. I prefer validated results over assumptions. Clear interfaces, transparent data flow, and reproducible test scenarios are my standard. A system’s behavior should not be a surprise; it should be measurable and predictable.</p>
-      </div>
-      <div class="phil-card fade-in">
-        <div class="phil-label"><span data-tr>Mimari</span><span data-en>Architecture</span></div>
-        <p class="phil-text" data-tr>Basit ve okunabilir sistemler kurarım. Gereksiz karmaşıklık yerine ölçeklenebilir ve sürdürülebilir yapı oluşturmak önceliğimdir. Sensör verisi, gerçek zamanlı işleme ve kullanıcı deneyimi uyum içinde çalışmalıdır. Düzenli kod, düzenli düşüncenin doğal sonucudur.</p>
-        <p class="phil-text" data-en>I build simple and readable systems. Instead of unnecessary complexity, I prioritize scalable and sustainable structures. Sensor data, real-time processing, and user experience should operate in harmony. Clean code is the natural outcome of structured thinking.</p>
-      </div>
-    </div>
+<section class="sec sec-vision" id="vision">
+<div class="wrap">
+  <div class="sec-head">
+    <h2><span data-l="tr" lang="tr">Vizyon</span><span data-l="en" lang="en">Vision</span></h2>
   </div>
+
+  <div class="vision">
+<div><h3><span data-l="tr" lang="tr">Amaç</span><span data-l="en" lang="en">Purpose</span></h3><div data-l="tr" lang="tr"><p>Zaman ve kaynak yönetimi benim için yalnızca teknik bir gereklilik değil, bir çalışma prensibi. Çocukluğumdan beri oyun oynarken hep “bu sistem nasıl çalışıyor?” sorusunu sordum. Bugün ise sadece anlamakla yetinmiyor, kendi sistemlerimi tasarlıyor ve fikirlerimi çalışan ürünlere dönüştürüyorum.</p></div><div data-l="en" lang="en"><p>Time and resource management are not just technical requirements for me; they are core working principles. Since childhood, whenever I played games, I kept asking myself, “How does this system work?” Today, I no longer stop at understanding systems. I design my own and turn ideas into working products.</p></div></div><div><h3><span data-l="tr" lang="tr">Güvenilirlik</span><span data-l="en" lang="en">Reliability</span></h3><div data-l="tr" lang="tr"><p>Disiplinli çalışmayı temel ilke olarak görürüm. Varsayımlar yerine test edilmiş sonuçları tercih ederim. Açık arayüzler, net veri akışı ve tekrar üretilebilir test senaryoları benim için standarttır. Bir sistemin davranışı sürpriz değil, ölçülebilir ve öngörülebilir olmalıdır.</p></div><div data-l="en" lang="en"><p>I treat discipline as a fundamental principle. I prefer validated results over assumptions. Clear interfaces, transparent data flow, and reproducible test scenarios are my standard. A system’s behavior should not be a surprise; it should be measurable and predictable.</p></div></div><div><h3><span data-l="tr" lang="tr">Mimari</span><span data-l="en" lang="en">Architecture</span></h3><div data-l="tr" lang="tr"><p>Basit ve okunabilir sistemler kurarım. Gereksiz karmaşıklık yerine ölçeklenebilir ve sürdürülebilir yapı oluşturmak önceliğimdir. Sensör verisi, gerçek zamanlı işleme ve kullanıcı deneyimi uyum içinde çalışmalıdır. Düzenli kod, düzenli düşüncenin doğal sonucudur.</p></div><div data-l="en" lang="en"><p>I build simple and readable systems. Instead of unnecessary complexity, I prioritize scalable and sustainable structures. Sensor data, real-time processing, and user experience should operate in harmony. Clean code is the natural outcome of structured thinking.</p></div></div>  </div>
+
+</div>
 </section>
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="section-num">04</span>
-      <h2 class="section-title">
-        <span data-tr>Deneyim</span>
-        <span data-en>Experience</span>
-      </h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="exp-list">
-      <div class="exp-item fade-in">
-        <div>
-          <div class="exp-company">DROHYTECH Teknoloji</div>
-          <div class="exp-role">Software Development Engineer</div>
-          <p class="exp-desc" data-tr>Sabit kanatlı İHA'larda uçuş kontrol, simülasyon ve GCS geliştirme. Görüntü işleme, makine öğrenimi ve otonom karar verme sistemlerini uçuş yazılımlarına entegre ederek gerçek zamanlı görev yürütme kabiliyeti kazandırdı. FlightGear, JSBSim, ArduPilot, PX4 ve Gazebo tabanlı simülasyonlar ile Flight Termination Algorithm (FTA) tasarımı. Savunma sanayi odaklı hibrit mimariler (C++ / Python / QML) üzerinde profesyonel GCS geliştirme.</p>
-          <p class="exp-desc" data-en>Flight control, simulation, and GCS development for fixed-wing UAVs. Integrated computer vision, machine learning, and autonomous decision-making into flight software for real-time mission execution. Simulation work with FlightGear, JSBSim, ArduPilot, PX4, and Gazebo, including Flight Termination Algorithm (FTA) design. Professional GCS development on defense-grade hybrid architectures (C++ / Python / QML).</p>
-          <span class="exp-current"><span data-tr>● DEVAM EDİYOR</span><span data-en>● ONGOING</span></span>
-        </div>
-        <div class="exp-date">16.05.2025 —</div>
-      </div>
-      <div class="exp-item fade-in">
-        <div>
-          <div class="exp-company">BITES Defence &amp; Aerospace</div>
-          <div class="exp-role"><span data-tr>Stajyer</span><span data-en>Intern</span></div>
-          <p class="exp-desc" data-tr>C# kullanarak Primary Flight Display (PFD) uygulaması geliştirdi.</p>
-          <p class="exp-desc" data-en>Developed a Primary Flight Display (PFD) application using C#.</p>
-        </div>
-        <div class="exp-date">31.07.2023 — 26.09.2023</div>
-      </div>
-      <div class="exp-item fade-in">
-        <div>
-          <div class="exp-company">Ondokuz Mayıs Üniversitesi</div>
-          <div class="exp-role"><span data-tr>Bilgisayar Mühendisliği — Lisans</span><span data-en>Computer Engineering — B.Sc.</span></div>
-          <p class="exp-desc">GPA: 2.89 / 4.00</p>
-        </div>
-        <div class="exp-date">2020 — 2025</div>
-      </div>
-    </div>
+<section class="sec sec-experience" id="experience">
+<div class="wrap">
+  <div class="sec-head">
+    <h2><span data-l="tr" lang="tr">Deneyim</span><span data-l="en" lang="en">Experience</span></h2>
   </div>
+
+  <ol class="exp">
+    <li class="now">
+      <p class="when">16.05.2025 - <span class="badge"><span data-l="tr" lang="tr">Devam ediyor</span><span data-l="en" lang="en">Ongoing</span></span></p>
+      <div><h3>DROHYTECH Teknoloji</h3><p class="exp-role">Software Development Engineer</p><div data-l="tr" lang="tr"><p>Sabit kanatlı İHA&#39;larda uçuş kontrol, simülasyon ve GCS geliştirme. Görüntü işleme, makine öğrenimi ve otonom karar verme sistemlerini uçuş yazılımlarına entegre ederek gerçek zamanlı görev yürütme kabiliyeti kazandırdı. FlightGear, JSBSim, ArduPilot, PX4 ve Gazebo tabanlı simülasyonlar ile Flight Termination Algorithm (FTA) tasarımı. Savunma sanayi odaklı hibrit mimariler (C++ / Python / QML) üzerinde profesyonel GCS geliştirme.</p></div><div data-l="en" lang="en"><p>Flight control, simulation, and GCS development for fixed-wing UAVs. Integrated computer vision, machine learning, and autonomous decision-making into flight software for real-time mission execution. Simulation work with FlightGear, JSBSim, ArduPilot, PX4, and Gazebo, including Flight Termination Algorithm (FTA) design. Professional GCS development on defense-grade hybrid architectures (C++ / Python / QML).</p></div></div>
+    </li>
+    <li class="">
+      <p class="when">31.07.2023 - 26.09.2023</p>
+      <div><h3>BITES Defence &amp; Aerospace</h3><p class="exp-role"><span data-l="tr" lang="tr">Stajyer</span><span data-l="en" lang="en">Intern</span></p><div data-l="tr" lang="tr"><p>C# kullanarak Primary Flight Display (PFD) uygulaması geliştirdi.</p></div><div data-l="en" lang="en"><p>Developed a Primary Flight Display (PFD) application using C#.</p></div></div>
+    </li>
+    <li class="">
+      <p class="when">2020 - 2025</p>
+      <div><h3><span data-l="tr" lang="tr">Ondokuz Mayıs Üniversitesi</span><span data-l="en" lang="en">Ondokuz Mayıs University</span></h3><p class="exp-role"><span data-l="tr" lang="tr">Bilgisayar Mühendisliği, Lisans</span><span data-l="en" lang="en">Computer Engineering, B.Sc.</span></p><p>GPA: 2.89 / 4.00</p></div>
+    </li>
+  </ol>
+
+</div>
 </section>
-
-<!-- =================== GALLERY =================== -->
-<section id="gallery">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="section-num">05</span>
-      <h2 class="section-title">
-        <span data-tr>Galeri</span>
-        <span data-en>Gallery</span>
-      </h2>
-      <div class="section-line"></div>
-    </div>
-
-    <!-- TABS -->
-    <div class="gallery-tabs fade-in">
-      <button class="gallery-tab active" onclick="switchTab('all', this)">
-        <span data-tr>Tümü</span><span data-en>All</span>
-      </button>
-      <button class="gallery-tab" onclick="switchTab('game', this)">
-        <span data-tr>Oyun Geliştirme</span><span data-en>Game Dev</span>
-      </button>
-      <button class="gallery-tab" onclick="switchTab('cv', this)">
-        Computer VISION &amp; AI
-      </button>
-      <button class="gallery-tab" onclick="switchTab('guidance', this)">
-        GUIDANCE &amp; Autonomous Algorithms
-      </button>
-      <button class="gallery-tab" onclick="switchTab('sim', this)">
-        <span data-tr>Simülasyon</span><span data-en>Simulation</span>
-      </button>
-      <button class="gallery-tab" onclick="switchTab('gcs', this)">GCS</button>
-    </div>
-
-    <!-- ALL panel -->
-    <div class="gallery-panel active" id="panel-all">
-      <div class="gallery-grid">
-
-        <!-- game -->
-        <div class="gallery-item"
-            data-cat="game"
-            onclick="openLightbox(this)"
-            data-caption="Princess (2D Metroidvania) — Unity 6 | C# | Pixel Art">
-            
-          <img src="princess-1.png"
-              alt="Princess Metroidvania"
-              onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Princess+Metroidvania'">
-
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">
-              <span data-tr>Oyun Geliştirme</span>
-              <span data-en>Game Dev</span>
-            </div>
-
-            <div class="gallery-item-title">
-              Princess (2D Metroidvania)
-            </div>
-          </div>
-        </div>
-        <div class="gallery-item"
-            data-cat="game"
-            onclick="openLightbox(this)"
-            data-caption="Princess (2D Metroidvania) — Unity 6 | C# | Pixel Art">
-            
-          <img src="princess-3.png"
-              alt="Princess Metroidvania"
-              onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Princess+Metroidvania'">
-
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">
-              <span data-tr>Oyun Geliştirme</span>
-              <span data-en>Game Dev</span>
-            </div>
-
-            <div class="gallery-item-title">
-              Princess (2D Metroidvania)
-            </div>
-          </div>
-        </div>
-                <div class="gallery-item"
-            data-cat="game"
-            onclick="openLightbox(this)"
-            data-caption="Princess (2D Metroidvania) — Unity 6 | C# | Pixel Art">
-            
-          <img src="princess-6.png"
-              alt="Princess Metroidvania"
-              onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Princess+Metroidvania'">
-
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">
-              <span data-tr>Oyun Geliştirme</span>
-              <span data-en>Game Dev</span>
-            </div>
-
-            <div class="gallery-item-title">
-              Princess (2D Metroidvania)
-            </div>
-          </div>
-        </div>
-
-        <div class="gallery-item"
-            data-cat="game"
-            onclick="openLightbox(this)"
-            data-caption="Princess (2D Metroidvania) — Unity 6 | C# | Pixel Art">
-            
-          <img src="princess-7.png"
-              alt="Princess Metroidvania"
-              onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Princess+Metroidvania'">
-
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">
-              <span data-tr>Oyun Geliştirme</span>
-              <span data-en>Game Dev</span>
-            </div>
-
-            <div class="gallery-item-title">
-              Princess (2D Metroidvania)
-            </div>
-          </div>
-        </div>
-        <div class="gallery-item" data-cat="game" onclick="openLightbox(this)" data-caption="Car Wash Simulation — Shader Graph Dirt System">
-          <img src="carwash-1.png" alt="Car Wash Simulation" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Car+Wash+Sim'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Oyun Geliştirme</span><span data-en>Game Dev</span></div>
-            <div class="gallery-item-title">Car Wash Simulation</div>
-          </div>
-        </div>
-        <div class="gallery-item" data-cat="game" onclick="openLightbox(this)" data-caption="Car Wash Simulation — Shader Graph Dirt System">
-          <img src="carwash-2.png" alt="Car Wash Simulation" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Car+Wash+Sim'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Oyun Geliştirme</span><span data-en>Game Dev</span></div>
-            <div class="gallery-item-title">Car Wash Simulation</div>
-          </div>
-        </div>
-        <div class="gallery-item" data-cat="game" onclick="openLightbox(this)" data-caption="Car Wash Simulation — Shader Graph Dirt System">
-          <img src="carwash-3.png" alt="Car Wash Simulation" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Car+Wash+Sim'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Oyun Geliştirme</span><span data-en>Game Dev</span></div>
-            <div class="gallery-item-title">Car Wash Simulation</div>
-          </div>
-        </div>
-        <div class="gallery-item" data-cat="game" onclick="openLightbox(this)" data-caption="Car Wash Simulation — Shader Graph Dirt System">
-          <img src="carwash-4.png" alt="Car Wash Simulation" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Car+Wash+Sim'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Oyun Geliştirme</span><span data-en>Game Dev</span></div>
-            <div class="gallery-item-title">Car Wash Simulation</div>
-          </div>
-        </div>
-        <div class="gallery-item" data-cat="game" onclick="openLightbox(this)" data-caption="Car Wash Simulation — Shader Graph Dirt System">
-          <img src="carwash-5.jpeg" alt="Car Wash Simulation" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Car+Wash+Sim'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Oyun Geliştirme</span><span data-en>Game Dev</span></div>
-            <div class="gallery-item-title">Car Wash Simulation</div>
-          </div>
-        </div>
-
-        <!-- cv -->
-        <div class="gallery-item" data-cat="cv" onclick="openLightbox(this)" data-caption="Real-time Object Detection & Tracking — YOLOv8">
-          <img src="object-tracknig.png" alt="Object Detection" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=YOLO+Detection'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">Computer Vision</div>
-            <div class="gallery-item-title">YOLO Detection & Tracking</div>
-          </div>
-        </div>
-
-        <!-- guidance -->
-        <div class="gallery-item" data-cat="guidance" onclick="openLightbox(this)" data-caption="Autonomous Target Guidance and Guidance Algorithms">
-          <img src="DivePhoto.png" alt="Guidance & Autonomous" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=Guidance+Autonomous'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">Guidance Algorithms</div>
-            <div class="gallery-item-title">Kamikaze</div>
-          </div>
-        </div>
-
-        <!-- sim -->
-        <div class="gallery-item" data-cat="sim" onclick="openLightbox(this)" data-caption="FlightGear + ArduPilot SITL Simulation">
-          <img src="flightgear+sitl.png" alt="FlightGear SITL" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=FlightGear+SITL'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Simülasyon</span><span data-en>Simulation</span></div>
-            <div class="gallery-item-title">FlightGear + ArduPilot SITL</div>
-          </div>
-        </div>
-
-        <!-- sim -->
-        <div class="gallery-item" data-cat="sim" onclick="openLightbox(this)" data-caption="PX4 + Gazebo + ROS Simulation Testbed">
-          <img src="gazebo.png" alt="Gazebo PX4" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=PX4+Gazebo'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Simülasyon</span><span data-en>Simulation</span></div>
-            <div class="gallery-item-title">PX4 + Gazebo + ROS</div>
-          </div>
-        </div>
-
-        <!-- gcs -->
-        <div class="gallery-item" data-cat="gcs" onclick="openLightbox(this)" data-caption="GCS — Real-time Video + AI Inference Interface">
-          <img src="ULTIMATE_COMBO.png" alt="GCS Interface" onerror="this.src='https://placehold.co/800x450/111118/00e5ff?text=GCS+Interface'">
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">GCS</div>
-            <div class="gallery-item-title">GCS Real-time Video + AI</div>
-          </div>
-        </div>
-
-        <!-- video links as items -->
-        <a href="https://drive.google.com/file/d/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl/view?usp=drive_link" target="_blank" class="gallery-item-video" data-cat="game">
-          <div class="gallery-video-placeholder">
-            <div class="play-icon">▶</div>
-            <span>Car Wash Demo</span>
-          </div>
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Video</span><span data-en>Video</span></div>
-            <div class="gallery-item-title">Car Wash Simulation Demo</div>
-          </div>
-        </a>
-
-        <a href="https://drive.google.com/file/d/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9/view?usp=sharing" target="_blank" class="gallery-item-video" data-cat="cv">
-          <div class="gallery-video-placeholder">
-            <div class="play-icon">▶</div>
-            <span>Tank · Plane · Human Detection</span>
-          </div>
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">Computer Vision</div>
-            <div class="gallery-item-title">Tank · Plane · Human Tracking</div>
-          </div>
-        </a>
-
-        <a href="https://drive.google.com/file/d/1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy/view?usp=sharing" target="_blank" class="gallery-item-video" data-cat="sim">
-          <div class="gallery-video-placeholder">
-            <div class="play-icon">▶</div>
-            <span>FlightGear + ArduPlane + YOLO</span>
-          </div>
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Simülasyon</span><span data-en>Simulation</span></div>
-            <div class="gallery-item-title">FlightGear + ArduPlane + YOLO</div>
-          </div>
-        </a>
-
-        <a href="https://drive.google.com/file/d/1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON/view?usp=sharing" target="_blank" class="gallery-item-video" data-cat="sim">
-          <div class="gallery-video-placeholder">
-            <div class="play-icon">▶</div>
-            <span>Gazebo + ROS + YOLO</span>
-          </div>
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label"><span data-tr>Simülasyon</span><span data-en>Simulation</span></div>
-            <div class="gallery-item-title">Gazebo + ROS + YOLO Test</div>
-          </div>
-        </a>
-
-        <a href="https://drive.google.com/file/d/1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls/view?usp=sharing" target="_blank" class="gallery-item-video" data-cat="gcs">
-          <div class="gallery-video-placeholder">
-            <div class="play-icon">▶</div>
-            <span>GCS v1</span>
-          </div>
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">GCS</div>
-            <div class="gallery-item-title">Ground Control Station v1</div>
-          </div>
-        </a>
-
-        <a href="https://drive.google.com/file/d/1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk/view?usp=sharing" target="_blank" class="gallery-item-video" data-cat="gcs">
-          <div class="gallery-video-placeholder">
-            <div class="play-icon">▶</div>
-            <span>GCS v2</span>
-          </div>
-          <div class="gallery-item-overlay">
-            <div class="gallery-item-label">GCS</div>
-            <div class="gallery-item-title">Ground Control Station v2</div>
-          </div>
-        </a>
-
-      </div>
-    </div>
-
-    <!-- Filtered panels (game / cv / guidance / sim / gcs) — JS fills these -->
-    <div class="gallery-panel" id="panel-game"><div class="gallery-grid" id="grid-game"></div></div>
-    <div class="gallery-panel" id="panel-cv"><div class="gallery-grid" id="grid-cv"></div></div>
-    <div class="gallery-panel" id="panel-guidance"><div class="gallery-grid" id="grid-guidance"></div></div>
-    <div class="gallery-panel" id="panel-sim"><div class="gallery-grid" id="grid-sim"></div></div>
-    <div class="gallery-panel" id="panel-gcs"><div class="gallery-grid" id="grid-gcs"></div></div>
-
+<section class="sec sec-gallery" id="gallery">
+<div class="wrap">
+  <div class="sec-head">
+    <h2><span data-l="tr" lang="tr">Galeri</span><span data-l="en" lang="en">Gallery</span></h2>
+    <div class="filters" role="group" aria-label="Filtre / Filter">
+      <button type="button" data-filter="" aria-pressed="true"><span data-l="tr" lang="tr">Tümü</span><span data-l="en" lang="en">All</span></button>
+<button type="button" data-filter="guidance" aria-pressed="false"><span data-l="tr" lang="tr">Güdüm algoritmaları</span><span data-l="en" lang="en">Guidance algorithms</span></button><button type="button" data-filter="game" aria-pressed="false"><span data-l="tr" lang="tr">Oyun geliştirme</span><span data-l="en" lang="en">Game development</span></button><button type="button" data-filter="cv" aria-pressed="false"><span data-l="tr" lang="tr">Bilgisayarlı görü</span><span data-l="en" lang="en">Computer vision</span></button><button type="button" data-filter="sim" aria-pressed="false"><span data-l="tr" lang="tr">Simülasyon</span><span data-l="en" lang="en">Simulation</span></button><button type="button" data-filter="gcs" aria-pressed="false"><span data-l="tr" lang="tr">Yer kontrol istasyonu</span><span data-l="en" lang="en">Ground control station</span></button>    </div>
   </div>
-</section>
-<!-- ================= END GALLERY ================= -->
 
-<!-- CV -->
-<section id="cv">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="section-num">06</span>
-      <h2 class="section-title">
-        <span data-tr>Özgeçmiş</span>
-        <span data-en>Resume</span>
-      </h2>
-      <div class="section-line"></div>
-    </div>
-
-    <div class="cv-grid">
-
-      <!-- TR CV -->
-      <div class="cv-card fade-in">
-        <div class="cv-lang-badge">🇹🇷 Türkçe</div>
-        <div class="cv-meta">
-          <div class="cv-meta-title">Can YILMAZ — CV</div>
-          <div class="cv-meta-sub" data-tr>Türkçe · PDF · Güncel versiyon</div>
-          <div class="cv-meta-sub" data-en>Turkish · PDF · Latest version</div>
-        </div>
-        <div class="cv-preview">
-          <iframe src="CanYilmaz_CV_TR.pdf" title="CV TR"></iframe>
-        </div>
-        <div class="cv-actions">
-          <a href="CanYilmaz_CV_TR.pdf" download="CanYilmaz_CV_TR.pdf" class="btn-cv-download">
-            ↓ <span data-tr>İndir</span><span data-en>Download</span>
-          </a>
-          <a href="CanYilmaz_CV_TR.pdf" target="_blank" class="btn-cv-view">
-            <span data-tr>Tam Ekran</span><span data-en>Full Screen</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- EN CV -->
-      <div class="cv-card fade-in">
-        <div class="cv-lang-badge">🇬🇧 English</div>
-        <div class="cv-meta">
-          <div class="cv-meta-title">Can YILMAZ — Resume</div>
-          <div class="cv-meta-sub" data-tr>İngilizce · PDF · Güncel versiyon</div>
-          <div class="cv-meta-sub" data-en>English · PDF · Latest version</div>
-        </div>
-        <div class="cv-preview">
-          <iframe src="CanYilmaz_CV_EN.pdf" title="CV EN"></iframe>
-        </div>
-        <div class="cv-actions">
-          <a href="CanYilmaz_CV_EN.pdf" download="CanYilmaz_CV_EN.pdf" class="btn-cv-download">
-            ↓ <span data-tr>İndir</span><span data-en>Download</span>
-          </a>
-          <a href="CanYilmaz_CV_EN.pdf" target="_blank" class="btn-cv-view">
-            <span data-tr>Tam Ekran</span><span data-en>Full Screen</span>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="section-header fade-in">
-      <span class="section-num">07</span>
-      <h2 class="section-title">
-        <span data-tr>İletişim</span>
-        <span data-en>Contact</span>
-      </h2>
-      <div class="section-line"></div>
-    </div>
-    <div class="contact-inner fade-in">
-      <div>
-        <h3 class="contact-title">
-          <span data-tr>Birlikte<br><span>bir şeyler inşa edelim.</span></span>
-          <span data-en>Let's build<br><span>something real.</span></span>
-        </h3>
-        <p class="contact-sub" data-tr>Oyun geliştirme, simülasyon sistemleri veya otonom yazılım üzerine çalışan birini arıyorsanız benimle iletişime geçebilirsiniz.</p>
-        <p class="contact-sub" data-en>If you're looking for an engineer in game dev, simulation systems or autonomous software — let's talk.</p>
-        <a href="mailto:canyyilmaz552@gmail.com" class="btn btn-primary">canyyilmaz552@gmail.com →</a>
-      </div>
-      <div class="contact-links">
-        <a href="tel:+905315288910" class="contact-link">
-          <span class="contact-link-icon">📞</span>+90 531 528 89 10
-        </a>
-        <a href="mailto:canyyilmaz552@gmail.com" class="contact-link">
-          <span class="contact-link-icon">✉</span>canyyilmaz552@gmail.com
-        </a>
-        <a href="http://www.linkedin.com/in/can-y%C4%B1lmaz-790390264" target="_blank" class="contact-link">
-          <span class="contact-link-icon">in</span>LinkedIn
-        </a>
-        <a href="https://github.com/CanYilmaz52" target="_blank" class="contact-link">
-          <span class="contact-link-icon">⌥</span>GitHub
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span class="copy">© 2025 Can YILMAZ</span>
-  <span class="status">
-    <span data-tr>Fırsatlara açık</span>
-    <span data-en>Available for opportunities</span>
-  </span>
-</footer>
-
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
-  <div class="lightbox-inner">
-    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
-    <button class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">‹</button>
-    <button class="lightbox-nav lightbox-next" onclick="navLightbox(1)">›</button>
-    <img id="lightbox-img" src="" alt="">
-    <div class="lightbox-caption" id="lightbox-caption"></div>
-  </div>
+  <div class="grid"><button class="tile " type="button" data-kind="image" data-full="DivePhoto.png" data-cat="guidance" data-cap-tr="Autonomous Target Guidance and Guidance Algorithms" data-cap-en="Autonomous Target Guidance and Guidance Algorithms" aria-label="Autonomous Target Guidance and Guidance Algorithms">
+  <img src="DivePhoto.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="princess-1.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
+  <img src="princess-1.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="princess-3.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
+  <img src="princess-3.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="princess-6.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
+  <img src="princess-6.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="princess-7.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
+  <img src="princess-7.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="https://drive.google.com/thumbnail?id=17KdYJvcWNk_I310wxm0IxMEBYleDxgHc&amp;sz=w1920" data-cat="game" data-cap-tr="Level-1 Image 2" data-cap-en="Level-1 Image 2" aria-label="Level-1 Image 2">
+  <img src="https://drive.google.com/thumbnail?id=17KdYJvcWNk_I310wxm0IxMEBYleDxgHc&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="https://drive.google.com/thumbnail?id=1OEkz9aKLS9HsZ8KvumzSqwQfZff9JwTZ&amp;sz=w1920" data-cat="game" data-cap-tr="Level-1 Image 4" data-cap-en="Level-1 Image 4" aria-label="Level-1 Image 4">
+  <img src="https://drive.google.com/thumbnail?id=1OEkz9aKLS9HsZ8KvumzSqwQfZff9JwTZ&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="https://drive.google.com/thumbnail?id=1XgEKH1cRRaUOvir0fk-nlZR7UEEneSm2&amp;sz=w1920" data-cat="game" data-cap-tr="Level-1 Image 5" data-cap-en="Level-1 Image 5" aria-label="Level-1 Image 5">
+  <img src="https://drive.google.com/thumbnail?id=1XgEKH1cRRaUOvir0fk-nlZR7UEEneSm2&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="carwash-1.png" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-1.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="carwash-2.png" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-2.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="carwash-3.png" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-3.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="carwash-4.png" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-4.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="carwash-5.jpeg" data-cat="game" data-cap-tr="Car Wash Simulation: Shader Graph Dirt System" data-cap-en="Car Wash Simulation: Shader Graph Dirt System" aria-label="Car Wash Simulation: Shader Graph Dirt System">
+  <img src="carwash-5.jpeg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl/preview" data-cat="game" data-cap-tr="Car Wash Demo Video" data-cap-en="Car Wash Demo Video" aria-label="Car Wash Demo Video">
+  <img src="https://drive.google.com/thumbnail?id=1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="image" data-full="object-tracknig.png" data-cat="cv" data-cap-tr="Real-time Object Detection &amp; Tracking, YOLOv8" data-cap-en="Real-time Object Detection &amp; Tracking, YOLOv8" aria-label="Real-time Object Detection &amp; Tracking, YOLOv8">
+  <img src="object-tracknig.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9/preview" data-cat="cv" data-cap-tr="Tank-Plane-Human Detecting + Tracking" data-cap-en="Tank-Plane-Human Detecting + Tracking" aria-label="Tank-Plane-Human Detecting + Tracking">
+  <img src="https://drive.google.com/thumbnail?id=1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="image" data-full="flightgear%2Bsitl.png" data-cat="sim" data-cap-tr="FlightGear + ArduPilot SITL Simulation" data-cap-en="FlightGear + ArduPilot SITL Simulation" aria-label="FlightGear + ArduPilot SITL Simulation">
+  <img src="flightgear%2Bsitl.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy/preview" data-cat="sim" data-cap-tr="FlightGear + ArduPlane + YOLO Video" data-cap-en="FlightGear + ArduPlane + YOLO Video" aria-label="FlightGear + ArduPlane + YOLO Video">
+  <img src="https://drive.google.com/thumbnail?id=1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="image" data-full="gazebo.png" data-cat="sim" data-cap-tr="PX4 + Gazebo + ROS Simulation Testbed" data-cap-en="PX4 + Gazebo + ROS Simulation Testbed" aria-label="PX4 + Gazebo + ROS Simulation Testbed">
+  <img src="gazebo.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON/preview" data-cat="sim" data-cap-tr="Gazebo + ROS + YOLO Test Video" data-cap-en="Gazebo + ROS + YOLO Test Video" aria-label="Gazebo + ROS + YOLO Test Video">
+  <img src="https://drive.google.com/thumbnail?id=1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="image" data-full="ULTIMATE_COMBO.png" data-cat="gcs" data-cap-tr="GCS: Real-time Video + AI Inference Interface" data-cap-en="GCS: Real-time Video + AI Inference Interface" aria-label="GCS: Real-time Video + AI Inference Interface">
+  <img src="ULTIMATE_COMBO.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls/preview" data-cat="gcs" data-cap-tr="GCS_v1 Video" data-cap-en="GCS_v1 Video" aria-label="GCS_v1 Video">
+  <img src="https://drive.google.com/thumbnail?id=1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+<button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk/preview" data-cat="gcs" data-cap-tr="GCS_v2 Video" data-cap-en="GCS_v2 Video" aria-label="GCS_v2 Video">
+  <img src="https://drive.google.com/thumbnail?id=1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 </div>
 
-<script>
-  /* ---- LANG ---- */
-  function setLang(lang) {
-    document.body.classList.remove('lang-tr', 'lang-en');
-    document.body.classList.add('lang-' + lang);
-    document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
-    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-    document.documentElement.lang = lang;
-  }
+</div>
+</section>
+<section class="sec sec-cv" id="cv">
+<div class="wrap">
+  <div class="sec-head">
+    <h2><span data-l="tr" lang="tr">Özgeçmiş</span><span data-l="en" lang="en">Resume</span></h2>
+  </div>
 
-  /* ---- FADE IN ---- */
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
+  <ul class="cv">
+    <li><div><h3><span data-l="tr" lang="tr">Türkçe özgeçmiş</span><span data-l="en" lang="en">Turkish resume</span></h3><p>PDF</p></div>
+      <div class="actions"><a class="btn main" href="CanYilmaz_CV_TR.pdf" download><span data-l="tr" lang="tr">İndir</span><span data-l="en" lang="en">Download</span></a><a class="btn line" href="CanYilmaz_CV_TR.pdf" target="_blank" rel="noopener"><span data-l="tr" lang="tr">Görüntüle</span><span data-l="en" lang="en">View</span></a></div></li>
+    <li><div><h3><span data-l="tr" lang="tr">İngilizce özgeçmiş</span><span data-l="en" lang="en">English resume</span></h3><p>PDF</p></div>
+      <div class="actions"><a class="btn main" href="CanYilmaz_CV_EN.pdf" download><span data-l="tr" lang="tr">İndir</span><span data-l="en" lang="en">Download</span></a><a class="btn line" href="CanYilmaz_CV_EN.pdf" target="_blank" rel="noopener"><span data-l="tr" lang="tr">Görüntüle</span><span data-l="en" lang="en">View</span></a></div></li>
+  </ul>
 
-  document.querySelectorAll('.fade-in').forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 4) * 80}ms`;
-    observer.observe(el);
-  });
+</div>
+</section>
+<section class="sec sec-contact" id="contact">
+<div class="wrap">
 
-  /* ---- GALLERY TABS ---- */
-  function switchTab(cat, btn) {
-    document.querySelectorAll('.gallery-tab').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.gallery-panel').forEach(p => p.classList.remove('active'));
+  <div class="contact">
+    <div><h2><span data-l="tr" lang="tr">Birlikte bir şeyler inşa edelim.</span><span data-l="en" lang="en">Let&#39;s build something real.</span></h2><div data-l="tr" lang="tr"><p>Oyun geliştirme, simülasyon sistemleri veya otonom yazılım üzerine çalışan birini arıyorsanız benimle iletişime geçebilirsiniz.</p></div><div data-l="en" lang="en"><p>If you&#39;re looking for an engineer in game dev, simulation systems or autonomous software, let&#39;s talk.</p></div></div>
+    <dl><div><dt><span data-l="tr" lang="tr">E-posta</span><span data-l="en" lang="en">Email</span></dt><dd><a href="mailto:canyyilmaz552@gmail.com">canyyilmaz552@gmail.com</a></dd></div><div><dt><span data-l="tr" lang="tr">Telefon</span><span data-l="en" lang="en">Phone</span></dt><dd><a href="tel:+905315288910">+90 531 528 89 10</a></dd></div><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/can-y%C4%B1lmaz-790390264" target="_blank" rel="noopener">Can Yılmaz</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/CanYilmaz52" target="_blank" rel="noopener">CanYilmaz52</a></dd></div></dl>
+  </div>
+</div>
+</section>
+</main>
 
-    if (cat === 'all') {
-      document.getElementById('panel-all').classList.add('active');
-      return;
-    }
+<footer class="foot"><div class="wrap"><span>© 2026 Can Yılmaz</span><span><span data-l="tr" lang="tr">Fırsatlara açık</span><span data-l="en" lang="en">Available for opportunities</span></span></div></footer>
 
-    // Fill filtered grid by cloning from all panel
-    const grid = document.getElementById('grid-' + cat);
-    grid.innerHTML = '';
-    document.querySelectorAll('#panel-all .gallery-grid > *').forEach(item => {
-      if (item.dataset.cat === cat) grid.appendChild(item.cloneNode(true));
-    });
-    document.getElementById('panel-' + cat).classList.add('active');
-  }
-
-  /* ---- LIGHTBOX ---- */
-  let lightboxItems = [];
-  let lightboxIndex = 0;
-
-  function buildLightboxItems() {
-    lightboxItems = Array.from(document.querySelectorAll('#panel-all .gallery-item[onclick]'));
-  }
-
-  function openLightbox(el) {
-    buildLightboxItems();
-    lightboxIndex = lightboxItems.indexOf(el);
-    showLightboxItem(lightboxIndex);
-    document.getElementById('lightbox').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function showLightboxItem(i) {
-    const el = lightboxItems[i];
-    const img = el.querySelector('img');
-    document.getElementById('lightbox-img').src = img ? img.src : '';
-    document.getElementById('lightbox-caption').textContent = el.dataset.caption || '';
-  }
-
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  function closeLightboxOnBg(e) {
-    if (e.target === document.getElementById('lightbox')) closeLightbox();
-  }
-
-  function navLightbox(dir) {
-    lightboxIndex = (lightboxIndex + dir + lightboxItems.length) % lightboxItems.length;
-    showLightboxItem(lightboxIndex);
-  }
-
-  document.addEventListener('keydown', e => {
-    if (!document.getElementById('lightbox').classList.contains('open')) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowRight') navLightbox(1);
-    if (e.key === 'ArrowLeft') navLightbox(-1);
-  });
-</script>
-
+<dialog class="lb" aria-label="Medya / Media">
+  <div class="lb-stage"></div>
+  <p class="lb-cap" aria-live="polite"></p>
+  <button type="button" class="lb-x" aria-label="Kapat / Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-p" aria-label="Önceki / Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-n" aria-label="Sonraki / Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+<script src="assets/site.js?v=1a365ba0"></script>
 </body>
 </html>

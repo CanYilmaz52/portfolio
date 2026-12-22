@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+{% macro tile(m, cls='') %}
+<{{ 'a' if m.kind == 'link' else 'button' }} class="tile {{ cls }}" {% if m.kind == 'link' %}href="{{ m.full }}" target="_blank" rel="noopener"{% else %}type="button" data-kind="{{ m.kind }}" data-full="{{ m.full }}"{% endif %} data-cat="{{ m.category }}" data-cap-tr="{{ m.tr }}" data-cap-en="{{ m.en }}" aria-label="{{ m.tr or 'Medya' }}">
+  {% if m.cover %}
+  <img src="{{ m.cover }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  {% elif m.kind == 'video' %}
+  <video src="{{ m.full }}#t=0.5" preload="metadata" muted playsinline tabindex="-1"></video>
+  {% endif %}
+  {% if m.kind != 'image' %}<span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>{% endif %}
+</{{ 'a' if m.kind == 'link' else 'button' }}>
+{% endmacro %}
+<html lang="{{ d.meta.defaultLang }}" data-theme="{{ d.theme.mode }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ d.meta.title[d.meta.defaultLang] or d.meta.title.tr }}</title>
+<meta name="description" content="{{ d.meta.description[d.meta.defaultLang] or d.meta.description.tr }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ d.meta.title[d.meta.defaultLang] or d.meta.title.tr }}">
+<meta property="og:description" content="{{ d.meta.description[d.meta.defaultLang] or d.meta.description.tr }}">
+{% if d.meta.url %}
+<link rel="canonical" href="{{ d.meta.url }}">
+<meta property="og:url" content="{{ d.meta.url }}">
+{% if d.meta.shareImage %}<meta property="og:image" content="{{ d.meta.url.rstrip('/') }}/{{ asset(d.meta.shareImage) }}">{% endif %}
+{% endif %}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle cx='16' cy='16' r='15'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Cpath fill='%23{{ color(d.theme.sky, '#1b6fb8')[1:] }}' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23{{ color(d.theme.ground, '#7d5533')[1:] }}' d='M-4 20 36 14v24H-4z'/%3E%3Cpath stroke='%23{{ color(d.theme.accent, '#ffc72c')[1:] }}' stroke-width='3' d='M5 16h7m8 0h7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v={{ v }}">
+<style>:root{--sky:{{ color(d.theme.sky, '#1b6fb8') }};--ground:{{ color(d.theme.ground, '#7d5533') }};--accent:{{ color(d.theme.accent, '#ffc72c') }};--ink:{{ color(d.theme.ink, '#10263d') }};--paper:{{ color(d.theme.paper, '#f4f8fb') }}}</style>
+<script>
+(function(r){try{var l=localStorage.getItem('lang'),m=localStorage.getItem('theme');if(l==='tr'||l==='en')r.lang=l;if(m==='light'||m==='dark')r.dataset.theme=m}catch(e){}r.classList.add('js')})(document.documentElement);
+</script>
+</head>
+<body data-title-tr="{{ d.meta.title.tr }}" data-title-en="{{ d.meta.title.en or d.meta.title.tr }}">
+<header class="top" id="top">
+  <a class="brand" href="#top">{{ d.hero.name }}</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü / Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <nav id="nav">
+    {% for s in d.sections if s.visible %}
+    <a href="#{{ s.id }}">{{ t(s.nav) }}</a>
+    {% endfor %}
+  </nav>
+  <div class="tools">
+    <button type="button" class="theme-btn" aria-label="Açık / koyu tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="half" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg></button>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-set="tr" lang="tr" aria-label="Türkçe">TR</button><button type="button" data-set="en" lang="en" aria-label="English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>{{ d.hero.name }}</h1>
+      <p class="role">{{ t(d.hero.role) }}</p>
+      <div class="intro">{{ paras(d.hero.intro) }}</div>
+      <div class="actions">
+        {% for b in d.hero.buttons %}
+        <a class="btn {{ 'main' if loop.first else 'line' }}" href="{{ href(b.url) }}">{{ t(b.label) }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="adi">
+      <svg class="ladder" viewBox="-300 -300 600 600" aria-hidden="true">
+        <g class="roll">
+          {% for y, w in [(188,110),(222,55)] %}
+          <path d="M{{ -w }} {{ y }}H{{ w }}"/>
+          {% endfor %}
+          <path class="hz" d="M-300 0H-190M190 0H300"/>
+          {% for a in [-60,-45,-30,-20,-10,0,10,20,30,45,60] %}
+          <path transform="rotate({{ a }})" d="M0 -196V{{ -216 if a % 30 == 0 else -207 }}"/>
+          {% endfor %}
+        </g>
+        <path class="ref" d="M-236 0h54v16M236 0h-54v16"/>
+        <path class="ptr" d="M0 -190l-10 17h20z"/>
+      </svg>
+      {% if d.hero.photo %}<img class="photo" src="{{ asset(d.hero.photo) }}" alt="{{ d.hero.name }}">{% endif %}
+    </div>
+    {% if d.hero.tags %}
+    <ul class="hero-tags">{% for x in d.hero.tags %}<li>{{ x }}</li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+</section>
+
+{% for s in d.sections if s.visible %}
+<section class="sec sec-{{ s.id }}" id="{{ s.id }}">
+<div class="wrap">
+  {% if s.id != 'contact' %}
+  <div class="sec-head">
+    <h2>{{ t(s.title) }}</h2>
+    {% if s.intro.tr or s.intro.en %}<div class="sec-intro">{{ paras(s.intro) }}</div>{% endif %}
+    {% set cats = project_cats if s.id == 'projects' else (gallery_cats if s.id == 'gallery' else []) %}
+    {% if cats|length > 1 %}
+    <div class="filters" role="group" aria-label="Filtre / Filter">
+      <button type="button" data-filter="" aria-pressed="true">{{ t(d.labels.all) }}</button>
+      {% for c in cats %}<button type="button" data-filter="{{ c.id }}" aria-pressed="false">{{ t(c.name) }}</button>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if s.id == 'projects' %}
+  {% for p in d.projects if p.visible %}
+  {% set media = p.media|selectattr('src')|list %}
+  <article class="project {{ '' if media else 'no-media' }}" id="{{ p.id }}" data-cat="{{ p.category }}">
+    {% if media %}
+    <div class="p-media">
+      {{ tile(media_view(media[0], p.category), 'lead') }}
+      {% if media|length > 1 %}
+      <div class="strip">{% for m in media[1:] %}{{ tile(media_view(m, p.category)) }}{% endfor %}</div>
+      {% endif %}
+    </div>
+    {% endif %}
+    <div class="p-text">
+      <h3>{{ t(p.title) }}</h3>
+      <p class="p-cat">{{ t(cat_names.get(p.category)) }}{% if p.status.tr or p.status.en %} <span class="badge">{{ t(p.status) }}</span>{% endif %}</p>
+      <div class="p-sum">{{ paras(p.summary) }}</div>
+      {% if p.stack %}<ul class="stack">{% for x in p.stack %}<li>{{ x }}</li>{% endfor %}</ul>{% endif %}
+      {% if p.highlights %}
+      <details><summary>{{ t(d.labels.details) }}</summary><ul>{% for h in p.highlights %}<li>{{ t(h) }}</li>{% endfor %}</ul></details>
+      {% endif %}
+      {% if p.links %}<p class="p-links">{% for l in p.links %}<a href="{{ href(l.url) }}" target="_blank" rel="noopener">{{ t(l.label) }}</a>{% endfor %}</p>{% endif %}
+    </div>
+  </article>
+  {% endfor %}
+
+  {% elif s.id == 'skills' %}
+  <dl class="skills">
+    {% for g in d.skills %}
+    <div><dt>{{ t(g.title) }}</dt><dd><ul>{% for i in g['items'] %}<li>{{ t(i) }}</li>{% endfor %}</ul></dd></div>
+    {% endfor %}
+  </dl>
+
+  {% elif s.id == 'vision' %}
+  <div class="vision">
+    {% for x in d.vision %}<div><h3>{{ t(x.title) }}</h3>{{ paras(x.text) }}</div>{% endfor %}
+  </div>
+
+  {% elif s.id == 'experience' %}
+  <ol class="exp">
+    {% for x in d.experience if x.visible %}
+    <li class="{{ 'now' if x.current }}">
+      <p class="when">{{ x.start }}{% if x.current %} - <span class="badge">{{ t(d.labels.current) }}</span>{% elif x.end %} - {{ x.end }}{% endif %}</p>
+      <div><h3>{{ t(x.company) }}</h3><p class="exp-role">{{ t(x.role) }}</p>{{ paras(x.desc) }}</div>
+    </li>
+    {% endfor %}
+  </ol>
+
+  {% elif s.id == 'gallery' %}
+  <div class="grid">{% for m in gallery_items %}{{ tile(m) }}{% endfor %}</div>
+
+  {% elif s.id == 'cv' %}
+  <ul class="cv">
+    {% for c in d.cv if c.file %}
+    <li><div><h3>{{ t(c.title) }}</h3><p>{{ t(c.note) }}</p></div>
+      <div class="actions"><a class="btn main" href="{{ asset(c.file) }}" download>{{ t(d.labels.download) }}</a><a class="btn line" href="{{ asset(c.file) }}" target="_blank" rel="noopener">{{ t(d.labels.open) }}</a></div></li>
+    {% endfor %}
+  </ul>
+
+  {% elif s.id == 'contact' %}
+  <div class="contact">
+    <div><h2>{{ t(d.contact.title) }}</h2>{{ paras(d.contact.text) }}</div>
+    <dl>{% for l in d.contact.links %}<div><dt>{{ t(l.label) }}</dt><dd><a href="{{ href(l.url) }}"{% if l.url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ l.text }}</a></dd></div>{% endfor %}</dl>
+  </div>
+  {% endif %}
+</div>
+</section>
+{% endfor %}
+</main>
+
+<footer class="foot"><div class="wrap"><span>{{ t(d.footer.text) }}</span><span>{{ t(d.footer.status) }}</span></div></footer>
+
+<dialog class="lb" aria-label="Medya / Media">
+  <div class="lb-stage"></div>
+  <p class="lb-cap" aria-live="polite"></p>
+  <button type="button" class="lb-x" aria-label="Kapat / Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button type="button" class="lb-p" aria-label="Önceki / Previous"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-n" aria-label="Sonraki / Next"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+<script src="assets/site.js?v={{ v }}"></script>
+</body>
+</html>

@@ -1,0 +1,1316 @@
+{
+  "meta": {
+    "title": {
+      "tr": "Can Yılmaz | Bilgisayar Mühendisi",
+      "en": "Can Yılmaz | Computer Engineer"
+    },
+    "description": {
+      "tr": "Gerçek zamanlı interaktif simülasyon sistemleri, otonom yazılım mimarileri ve algı tabanlı uygulamalar üzerine çalışıyorum. Çalışmalarım; oyun geliştirme, bilgisayarlı görü, makine öğrenimi ve yapay zeka pipeline tasarımları ile kontrol odaklı simülasyon teknolojilerini kapsamaktadır.",
+      "en": "I work on real-time interactive simulation systems, autonomous software architectures, and perception-based applications. My work covers game development, computer vision, machine learning, AI pipeline design, and control-oriented simulation technologies."
+    },
+    "url": "",
+    "defaultLang": "tr",
+    "shareImage": "princess-1.png"
+  },
+  "theme": {
+    "mode": "light",
+    "sky": "#1b6fb8",
+    "ground": "#7d5533",
+    "accent": "#ffc72c",
+    "ink": "#10263d",
+    "paper": "#f4f8fb"
+  },
+  "hero": {
+    "name": "Can Yılmaz",
+    "role": {
+      "tr": "Bilgisayar Mühendisi",
+      "en": "Computer Engineer"
+    },
+    "intro": {
+      "tr": "Gerçek zamanlı interaktif simülasyon sistemleri, otonom yazılım mimarileri ve algı tabanlı uygulamalar üzerine çalışıyorum. Çalışmalarım; oyun geliştirme, bilgisayarlı görü, makine öğrenimi ve yapay zeka pipeline tasarımları ile kontrol odaklı simülasyon teknolojilerini kapsamaktadır.",
+      "en": "I work on real-time interactive simulation systems, autonomous software architectures, and perception-based applications. My work covers game development, computer vision, machine learning, AI pipeline design, and control-oriented simulation technologies."
+    },
+    "tags": [
+      "Unity / C#",
+      "C++ / Python",
+      "YOLO / OpenCV",
+      "ArduPilot / PX4",
+      "MAVLink / GCS",
+      "SITL",
+      "FlightGear / JSBSim"
+    ],
+    "photo": "CanYILMAZ-vesikalik.jpeg",
+    "buttons": [
+      {
+        "label": {
+          "tr": "Projeleri gör",
+          "en": "View projects"
+        },
+        "url": "#projects"
+      },
+      {
+        "label": {
+          "tr": "İletişime geç",
+          "en": "Contact me"
+        },
+        "url": "mailto:canyyilmaz552@gmail.com"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "projects",
+      "visible": true,
+      "nav": {
+        "tr": "Projeler",
+        "en": "Projects"
+      },
+      "title": {
+        "tr": "Projeler",
+        "en": "Projects"
+      },
+      "intro": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "skills",
+      "visible": true,
+      "nav": {
+        "tr": "Yetenekler",
+        "en": "Skills"
+      },
+      "title": {
+        "tr": "Yetenekler",
+        "en": "Skills"
+      },
+      "intro": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "vision",
+      "visible": true,
+      "nav": {
+        "tr": "Vizyon",
+        "en": "Vision"
+      },
+      "title": {
+        "tr": "Vizyon",
+        "en": "Vision"
+      },
+      "intro": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "experience",
+      "visible": true,
+      "nav": {
+        "tr": "Deneyim",
+        "en": "Experience"
+      },
+      "title": {
+        "tr": "Deneyim",
+        "en": "Experience"
+      },
+      "intro": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "gallery",
+      "visible": true,
+      "nav": {
+        "tr": "Galeri",
+        "en": "Gallery"
+      },
+      "title": {
+        "tr": "Galeri",
+        "en": "Gallery"
+      },
+      "intro": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "cv",
+      "visible": true,
+      "nav": {
+        "tr": "Özgeçmiş",
+        "en": "Resume"
+      },
+      "title": {
+        "tr": "Özgeçmiş",
+        "en": "Resume"
+      },
+      "intro": {
+        "tr": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "contact",
+      "visible": true,
+      "nav": {
+        "tr": "İletişim",
+        "en": "Contact"
+      },
+      "title": {
+        "tr": "İletişim",
+        "en": "Contact"
+      },
+      "intro": {
+        "tr": "",
+        "en": ""
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "guidance",
+      "name": {
+        "tr": "Güdüm algoritmaları",
+        "en": "Guidance algorithms"
+      }
+    },
+    {
+      "id": "game",
+      "name": {
+        "tr": "Oyun geliştirme",
+        "en": "Game development"
+      }
+    },
+    {
+      "id": "cv",
+      "name": {
+        "tr": "Bilgisayarlı görü",
+        "en": "Computer vision"
+      }
+    },
+    {
+      "id": "sim",
+      "name": {
+        "tr": "Simülasyon",
+        "en": "Simulation"
+      }
+    },
+    {
+      "id": "gcs",
+      "name": {
+        "tr": "Yer kontrol istasyonu",
+        "en": "Ground control station"
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "visible": true,
+      "title": {
+        "tr": "Otonom Hedefe Yönelim ve Güdüm Algoritmaları",
+        "en": "Autonomous Target Guidance and Guidance Algorithms"
+      },
+      "category": "guidance",
+      "status": {
+        "tr": "",
+        "en": ""
+      },
+      "summary": {
+        "tr": "FlightGear + ArduPilot SITL + JSBSim ortamında, Python/pymavlink kullanarak sabit kanatlı İHA için LOS ve ProNav tabanlı otonom hedef takip, yönelme ve hassas yaklaşma sistemi geliştirdim; FSM, hedef konum/hız kestirimi, PID optimizasyonu ve gerçek zamanlı UDP telemetrisi ile yaklaşma hassasiyetini 300-900 m’den 13-30 m seviyesine iyileştirdim.",
+        "en": "Developed an autonomous target tracking, guidance, and precision approach system for a fixed-wing UAV in FlightGear + ArduPilot SITL + JSBSim using Python/pymavlink, implementing LOS and ProNav guidance, FSM-based flight phases, target position/velocity prediction, PID optimization, and real-time UDP telemetry, improving approach accuracy from 300-900 m to 13-30 m."
+      },
+      "highlights": [
+        {
+          "tr": "FlightGear + ArduPilot SITL + JSBSim simülasyon ortamında, sabit kanatlı bir İHA için otonom hedef tespiti, yönelme ve hassas yaklaşma manevraları gerçekleştiren bir kontrol sistemi geliştirdim; Python ve pymavlink ile CRUISE → ALIGN → ROLL_OUT → DIVE fazlarından oluşan bir durum makinesi (FSM) tasarladım.",
+          "en": "Developed a control system for a fixed-wing UAV in a FlightGear + ArduPilot SITL + JSBSim simulation environment, enabling autonomous target detection, guidance, and precision approach maneuvers. Designed a Python/pymavlink-based Finite State Machine (FSM) consisting of CRUISE → ALIGN → ROLL_OUT → DIVE phases."
+        },
+        {
+          "tr": "Line-of-Sight (LOS) tabanlı sürekli açı takibi ve Proportional Navigation (ProNav) güdüm algoritmalarını uyguladım; hedef hız tahmini ve gelecekteki konum kestirimi (lead-time prediction) ile kapanma hızına dayalı dinamik zamanlama geliştirdim.",
+          "en": "Implemented continuous Line-of-Sight (LOS) angle tracking and Proportional Navigation (ProNav) guidance algorithms. Added target velocity estimation and lead-time prediction to enable dynamic timing based on closing velocity."
+        },
+        {
+          "tr": "PID kontrolcülerdeki osilasyon problemlerini low-pass rate filtreleme ve faz-bazlı kazanç ayarlamalarıyla çözdüm; sabit hedefe yaklaşma hassasiyetini 300-900 m seviyesinden 13-30 m seviyesine indirdim.",
+          "en": "Resolved PID controller oscillation issues through low-pass rate filtering and phase-based gain tuning, improving fixed-target approach accuracy from approximately 300-900 m to 13-30 m."
+        },
+        {
+          "tr": "Telemetri veri akışını, ilk aşamadaki Telnet tabanlı senkron okumadan (~1Hz) FlightGear native UDP protokolüne geçirerek ~20Hz gerçek zamanlı, düşük gecikmeli hale getirdim.",
+          "en": "Reworked the telemetry data pipeline from an initial Telnet-based synchronous approach (~1 Hz) to FlightGear's native UDP protocol, achieving approximately 20 Hz real-time communication with lower latency."
+        },
+        {
+          "tr": "JSBSim uçuş dinamiği modelinde eksik aerodinamik stabilite türevlerini (Clp, Cmq, Cnr, Cmalpha, Clbeta, Cnbeta) tanımlayarak uçağın doğal kararlılığını sağladım; Euler açısı tekilliği, rudder-roll aerodinamik kuplajı ve LOS hesaplama tekilliği gibi kök nedenleri tespit edip feed-forward kompanzasyon ve kademeli kazanç geçişleriyle çözdüm.",
+          "en": "Defined missing aerodynamic stability derivatives (Clp, Cmq, Cnr, Cmalpha, Clbeta, Cnbeta) in the JSBSim flight dynamics model to improve the aircraft's natural stability. Identified and addressed root causes including Euler-angle singularities, rudder-roll aerodynamic coupling, and LOS calculation singularities using feed-forward compensation and gradual gain transitions."
+        },
+        {
+          "tr": "Blender'da 3D hedef modeli hazırlayıp FlightGear AI senaryo sistemine entegre ettim; ArduPilot SITL parametre ve motor/frame konfigürasyonlarını (plane-jet frame, AUTOTUNE) uçuş performans hedeflerine göre optimize ettim.",
+          "en": "Created a 3D target model in Blender and integrated it into FlightGear's AI scenario system. Optimized ArduPilot SITL parameters and engine/frame configurations, including the plane-jet frame and AUTOTUNE settings, based on flight performance requirements"
+        }
+      ],
+      "stack": [
+        "Python",
+        "FlightGear",
+        "MAVLink",
+        "Kamikaze",
+        "Guidance Algorithms"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "DivePhoto.png",
+          "poster": "",
+          "caption": {
+            "tr": "Autonomous Target Guidance and Guidance Algorithms",
+            "en": ""
+          },
+          "gallery": true
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "p2",
+      "visible": true,
+      "title": {
+        "tr": "Princess (2D Metroidvania)",
+        "en": ""
+      },
+      "category": "game",
+      "status": {
+        "tr": "Geliştiriliyor",
+        "en": "In development"
+      },
+      "summary": {
+        "tr": "Unity 6 ve C# kullanarak baştan sona geliştirmekte olduğum, pixel art tarzında 2D metroidvania platform oyunu. Proje; çift zıplama, sınırlı şarjlı dash, duvar kayma/zıplama ve yönlü parry sistemi gibi tam donanımlı bir hareket/kombat mimarisi üzerine kurulmuştur. Oyun, kraliçesi tarafından karanlığa sürüklenmiş büyülü bir krallıkta geçiyor: Kötü Kraliçe, prensesin anılarını parça parça kırıp dünyaya saçmış. Oyuncu orman, kristal mağaralar, mahzen ve son olarak saray bölümlerinde ilerleyerek bu anı parçalarını (shard) topluyor; her parça toplandığında bir fotoğraf bulmaca gibi yavaşça açılıyor. Dört bölümün her birinde farklı saldırı paternlerine sahip, faz geçişli mini boss'lar bulunuyor; oyun, Saray'da Kötü Kraliçe ile final boss savaşında doruğa ulaşıyor. Prenses tüm bölümleri ve Kraliçe'yi yenerse, hayatının aşkını ruhlar aleminden geri kazanıyor.",
+        "en": "A fully self-developed 2D pixel-art metroidvania platformer built in Unity 6 with C#. The project features a complete movement and combat architecture: double jump, charge-based dash, wall slide/wall jump, and a directional parry system. The story follows a princess in an enchanted kingdom corrupted by a Dark Queen, who has shattered the princess's memories and scattered them across the world. The player progresses through four distinct regions (an enchanted forest, crystal caves, an underground crypt, and a final palace), collecting memory shards that gradually reveal a fragmented photograph puzzle as more pieces are found. Each region ends with a multi-phase mini-boss with unique attack patterns, culminating in a final showdown with the Dark Queen herself in the palace. If the princess overcomes every region and defeats the Queen, she reclaims the love of her life from the realm of spirits."
+      },
+      "highlights": [
+        {
+          "tr": "Çift zıplama, coyote-time/jump-buffer destekli zıplama sistemi",
+          "en": "Double jump with coyote-time and jump-buffer support"
+        },
+        {
+          "tr": "Şarj tabanlı dash sistemi (sınırlı kullanım, checkpoint/boss odasında yenilenir)",
+          "en": "Charge-based dash system (limited uses, refilled at checkpoints/boss arenas)"
+        },
+        {
+          "tr": "Duvar kayma, duvar zıplama ve yönlü kılıç/parry kombat mekaniği",
+          "en": "Wall slide, wall jump, and directional sword/parry combat mechanics"
+        },
+        {
+          "tr": "Faz geçişli, her biri farklı saldırı paternine sahip boss mimarisi (BossBase abstract sistem)",
+          "en": "Phase-transition boss architecture with unique attack patterns per boss (abstract BossBase system)"
+        },
+        {
+          "tr": "Animator tabanlı düşman yapay zekası: devriye, uçan ve menzilli düşman tipleri",
+          "en": "Animator-driven enemy AI: patrol, flying, and ranged enemy archetypes"
+        },
+        {
+          "tr": "Parça toplama tabanlı anı/fotoğraf bulmaca sistemi (Journal UI ile görüntülenir)",
+          "en": "Shard-collection memory/photo puzzle system (viewable via in-game Journal UI)"
+        },
+        {
+          "tr": "JSON tabanlı çoklu slot kayıt/yükleme sistemi (GameManager + SaveSystem)",
+          "en": "JSON-based multi-slot save/load system (GameManager + SaveSystem)"
+        },
+        {
+          "tr": "Yerçekimi ters çevirme bölgeleri, basınç düğmesi ve nesne taşıma bulmacaları",
+          "en": "Gravity-flip zones, pressure-plate puzzles, and pickup/carry object mechanics"
+        },
+        {
+          "tr": "Cinemachine ile sinematik açılış zoom'u ve takip kamerası",
+          "en": "Cinemachine-driven cinematic intro zoom and follow camera"
+        },
+        {
+          "tr": "Tilemap tabanlı seviye tasarımı ve katmanlı parallax arka plan sistemi",
+          "en": "Tilemap-based level design with layered parallax background system"
+        },
+        {
+          "tr": "Hasar veren zeminler, hareketli platformlar ve hasar sayısı (damage number) UI'ı",
+          "en": "Hazard zones, moving platforms, and floating damage number UI"
+        }
+      ],
+      "stack": [
+        "Unity 6",
+        "C#",
+        "New Input System",
+        "Cinemachine",
+        "2D Animation",
+        "Tilemap",
+        "JSON Save System"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "princess-1.png",
+          "poster": "",
+          "caption": {
+            "tr": "Princess (2D Metroidvania), Unity 6, C#, Pixel Art",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "princess-3.png",
+          "poster": "",
+          "caption": {
+            "tr": "Princess (2D Metroidvania), Unity 6, C#, Pixel Art",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "princess-6.png",
+          "poster": "",
+          "caption": {
+            "tr": "Princess (2D Metroidvania), Unity 6, C#, Pixel Art",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "princess-7.png",
+          "poster": "",
+          "caption": {
+            "tr": "Princess (2D Metroidvania), Unity 6, C#, Pixel Art",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "https://drive.google.com/file/d/17KdYJvcWNk_I310wxm0IxMEBYleDxgHc/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Level-1 Image 2",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "https://drive.google.com/file/d/1OEkz9aKLS9HsZ8KvumzSqwQfZff9JwTZ/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Level-1 Image 4",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "https://drive.google.com/file/d/1XgEKH1cRRaUOvir0fk-nlZR7UEEneSm2/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Level-1 Image 5",
+            "en": ""
+          },
+          "gallery": true
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "p3",
+      "visible": true,
+      "title": {
+        "tr": "Araba Yıkama Simülasyonu",
+        "en": "Car Wash Simulation"
+      },
+      "category": "game",
+      "status": {
+        "tr": "",
+        "en": ""
+      },
+      "summary": {
+        "tr": "Unity & C# kullanarak geliştirdiğim araba yıkama simülasyon projesinde yalnızca mekanik implementasyon değil, aynı zamanda oynanış tasarımı ve sistem mimarisi geliştirme süreçleri üzerinde de çalışıyorum. Proje; dinamik kirlenme simülasyonu, fizik tabanlı araç davranışı ve görev odaklı interaktif oyun akışı üzerine kurulmuştur. Oyuncu ilerleme sistemi, mahalle/çevre tasarımı ve karaktere bağlı görev yapısı aşamalı olarak geliştirilmektedir.",
+        "en": "A car wash simulation game developed using Unity & C#. Beyond mechanical implementation, I focus on gameplay architecture and system-level design. The project is built on dynamic dirt simulation, physics-based vehicle behavior, and mission-oriented interactive gameplay flow. Environment design (neighborhood areas), character-based task structures, and progression mechanics are being developed iteratively."
+      },
+      "highlights": [
+        {
+          "tr": "RenderTexture + UV haritalama ile prosedürel kir sistemi",
+          "en": "Procedural dirt system using RenderTexture and UV mapping"
+        },
+        {
+          "tr": "Shader Graph ile kir maskesi ve köpük katmanı materyal tasarımı",
+          "en": "Shader Graph-based dirt mask and foam layer material design"
+        },
+        {
+          "tr": "Mouse ivmesi tabanlı temizlik mekaniği",
+          "en": "Mouse acceleration-based cleaning mechanic"
+        },
+        {
+          "tr": "WheelCollider ile fizik tabanlı araç hareket modeli",
+          "en": "Physics-driven vehicle movement using WheelCollider"
+        },
+        {
+          "tr": "Hıza bağlı dinamik kirlenme ve su efektleri",
+          "en": "Speed-dependent dynamic dirt accumulation and water effects"
+        },
+        {
+          "tr": "Line Renderer + Particle System ile su akış simülasyonu",
+          "en": "Water flow simulation using Line Renderer and Particle System"
+        },
+        {
+          "tr": "Multi-vehicle destekli bağımsız DirtController mimarisi",
+          "en": "Independent DirtController architecture supporting multiple vehicles"
+        }
+      ],
+      "stack": [
+        "Unity",
+        "C#",
+        "Shader Graph",
+        "RenderTexture",
+        "Physics",
+        "Particle System"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "carwash-1.png",
+          "poster": "",
+          "caption": {
+            "tr": "Car Wash Simulation: Shader Graph Dirt System",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "carwash-2.png",
+          "poster": "",
+          "caption": {
+            "tr": "Car Wash Simulation: Shader Graph Dirt System",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "carwash-3.png",
+          "poster": "",
+          "caption": {
+            "tr": "Car Wash Simulation: Shader Graph Dirt System",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "carwash-4.png",
+          "poster": "",
+          "caption": {
+            "tr": "Car Wash Simulation: Shader Graph Dirt System",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "image",
+          "src": "carwash-5.jpeg",
+          "poster": "",
+          "caption": {
+            "tr": "Car Wash Simulation: Shader Graph Dirt System",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl/view?usp=drive_link",
+          "poster": "",
+          "caption": {
+            "tr": "Car Wash Demo Video",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1C3eIg3MGQMid6v3RbBlvzt2A2D4Xwtu2/view?usp=drive_link",
+          "poster": "",
+          "caption": {
+            "tr": "Car Paint Demo Video 2",
+            "en": ""
+          },
+          "gallery": false
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "p4",
+      "visible": true,
+      "title": {
+        "tr": "2D Parkur Oyunu",
+        "en": "2D Platformer Game"
+      },
+      "category": "game",
+      "status": {
+        "tr": "Geliştiriliyor",
+        "en": "In development"
+      },
+      "summary": {
+        "tr": "Unity & C# kullanarak geliştirdiğim 2D parkur oyunu, temel oynanış mekaniklerinin tasarımı ve prototipleme sürecine odaklanmaktadır. Proje kapsamında çift zıplama (double jump) mekaniği, nesne fırlatma tabanlı etkileşim sistemi ve bölüm geçişlerini sağlayan portal yapısı geliştirilmiştir. Proje, tam ölçekli üretim aşamasına ulaşmamış olup gameplay mekanik araştırma çalışması olarak ilerletilmektedir.",
+        "en": "A 2D platformer prototype developed with Unity & C#. The project focuses on core gameplay mechanic design and prototyping. Features include double jump movement, projectile-based interaction system, and portal-based level transitions. The project has not reached full production scale and is currently treated as a gameplay mechanics research implementation."
+      },
+      "highlights": [
+        {
+          "tr": "Double jump karakter hareket mekaniği",
+          "en": "Double jump character movement mechanic"
+        },
+        {
+          "tr": "Nesne fırlatma tabanlı etkileşim sistemi",
+          "en": "Projectile-based interaction system"
+        },
+        {
+          "tr": "Bölümler arası portal geçiş sistemi",
+          "en": "Portal-based level transition system"
+        },
+        {
+          "tr": "Temel platformer fizik kontrol algoritması",
+          "en": "Basic platformer physics control logic"
+        }
+      ],
+      "stack": [
+        "Unity",
+        "C#",
+        "2D Physics",
+        "Gameplay Programming"
+      ],
+      "media": [],
+      "links": []
+    },
+    {
+      "id": "p5",
+      "visible": true,
+      "title": {
+        "tr": "Gerçek Zamanlı Tespit & Takip",
+        "en": "Real-time Detection & Tracking"
+      },
+      "category": "cv",
+      "status": {
+        "tr": "",
+        "en": ""
+      },
+      "summary": {
+        "tr": "YOLOv5/v7/v8/v11 tabanlı nesne tespiti ve takip sistemi. Sabit kanatlı İHA görevlerinde gerçek zamanlı hedef tanıma ve MAVLink tabanlı GCS entegrasyonu.",
+        "en": "Object detection and tracking based on YOLOv5/v7/v8/v11. Real-time target recognition in fixed-wing UAV missions, integrated with MAVLink-based GCS."
+      },
+      "highlights": [
+        {
+          "tr": "Veri seti toplama, etiketleme ve model eğitimi yönetimi",
+          "en": "Dataset collection, labeling, and model training management"
+        },
+        {
+          "tr": "OpenCV ile gerçek zamanlı video akışı üzerinde nesne takibi",
+          "en": "Real-time object tracking on live video stream with OpenCV"
+        },
+        {
+          "tr": "YOLO modellerinin MAVLink tabanlı GCS'e entegrasyonu",
+          "en": "Integration of YOLO models into MAVLink-based GCS"
+        },
+        {
+          "tr": "Otonom görev değişimi ve hedef önceliklendirme modülü",
+          "en": "Autonomous mission switching and target prioritization module"
+        }
+      ],
+      "stack": [
+        "Python",
+        "C++",
+        "YOLOv5/v8/v11",
+        "OpenCV",
+        "MAVLink"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "object-tracknig.png",
+          "poster": "",
+          "caption": {
+            "tr": "Real-time Object Detection & Tracking, YOLOv8",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Tank-Plane-Human Detecting + Tracking",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1z67UuzHLYBQu-Tm9FbC7kFJR6uqDyyEA/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Crowded Road Detecting + Tracking",
+            "en": ""
+          },
+          "gallery": false
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1wEhZxV3zJNh2LcVheD0E4jXZeDYmK-0R/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Jet Detecting + Tracking",
+            "en": ""
+          },
+          "gallery": false
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1pu5R4JCZ0dSeaUaWZR2txzXBmn7RFV_d/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Birdview Detecting + Tracking",
+            "en": ""
+          },
+          "gallery": false
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1b39yQakvHHEDPGP2jsblenWo4SmjxeaP/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Car Traffic Detecting + Tracking",
+            "en": ""
+          },
+          "gallery": false
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1DrHOThptEQtadYqsqH3jXUZSxmmRanYV/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Airport Detecting + Tracking",
+            "en": ""
+          },
+          "gallery": false
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1AIouRP_DvyBLONqvtkbTzuXztQNgsqjB/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Fire & Jets Detecting + Tracking",
+            "en": ""
+          },
+          "gallery": false
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "p6",
+      "visible": true,
+      "title": {
+        "tr": "SITL Simülasyon Test Ortamı",
+        "en": "SITL Simulation Testbed"
+      },
+      "category": "sim",
+      "status": {
+        "tr": "",
+        "en": ""
+      },
+      "summary": {
+        "tr": "ArduPilot + FlightGear / JSBSim ortamında sabit kanatlı İHA için SITL simülasyon test ortamı. Flight Termination Algorithm (FTA) tasarımı ve otonom senaryo yürütme.",
+        "en": "SITL simulation testbed for fixed-wing UAVs using ArduPilot + FlightGear / JSBSim. Flight Termination Algorithm (FTA) design and autonomous scenario execution."
+      },
+      "highlights": [
+        {
+          "tr": "ArduPilot + FlightGear / JSBSim /SITL testleri",
+          "en": "ArduPilot + FlightGear / JSBSim / SITL testing"
+        },
+        {
+          "tr": "Flight Termination Algorithm (FTA) tasarımı ve doğrulaması",
+          "en": "Flight Termination Algorithm (FTA) design and validation"
+        },
+        {
+          "tr": "MAVLink protokolüyle GCS ile uçuş kontrolcüsü arasında veri akışı",
+          "en": "Data flow management between the GCS and flight controller via MAVLink"
+        },
+        {
+          "tr": "Otonom görev senaryoları ve kontrol kaybı simülasyonu",
+          "en": "Autonomous mission scenarios and control loss simulation"
+        }
+      ],
+      "stack": [
+        "ArduPilot",
+        "FlightGear",
+        "JSBSim",
+        "MAVLink",
+        "Python"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "flightgear+sitl.png",
+          "poster": "",
+          "caption": {
+            "tr": "FlightGear + ArduPilot SITL Simulation",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "FlightGear + ArduPlane + YOLO Video",
+            "en": ""
+          },
+          "gallery": true
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "p7",
+      "visible": true,
+      "title": {
+        "tr": "PX4 & Gazebo Simülasyonu",
+        "en": "PX4 & Gazebo Simulation"
+      },
+      "category": "sim",
+      "status": {
+        "tr": "",
+        "en": ""
+      },
+      "summary": {
+        "tr": "PX4 + Gazebo + ROS entegrasyonu ile donanım/sensör simülasyonları. IMU, GPS, barometre, lidar ve kamera modellemesi; görüntü akışı üzerinde YOLO entegrasyonu.",
+        "en": "Hardware/sensor simulations via PX4 + Gazebo + ROS integration. IMU, GPS, barometer, lidar and camera modeling; YOLO integration over live image stream."
+      },
+      "highlights": [
+        {
+          "tr": "PX4 + Gazebo + ROS entegrasyonu: donanım/sensör simülasyonları",
+          "en": "PX4 + Gazebo integration: hardware/sensor simulations"
+        },
+        {
+          "tr": "IMU, GPS, barometre, lidar sensör modelleriyle sistem testleri",
+          "en": "System tests with IMU, GPS, barometer, lidar sensor models"
+        },
+        {
+          "tr": "Kamera → OpenCV işleme → YOLO tespiti pipeline",
+          "en": "Camera integration → OpenCV processing → YOLO detection pipeline"
+        },
+        {
+          "tr": "Deterministik sensör arayüzleri: arıza enjeksiyonu izole",
+          "en": "Deterministic sensor interfaces: fault injection fully isolated"
+        }
+      ],
+      "stack": [
+        "PX4",
+        "Gazebo",
+        "ROS",
+        "MAVLink",
+        "OpenCV",
+        "YOLO",
+        "Linux"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "gazebo.png",
+          "poster": "",
+          "caption": {
+            "tr": "PX4 + Gazebo + ROS Simulation Testbed",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "Gazebo + ROS + YOLO Test Video",
+            "en": ""
+          },
+          "gallery": true
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "p8",
+      "visible": true,
+      "title": {
+        "tr": "Gerçek Zamanlı Video + AI Destekli GCS Yazılımı",
+        "en": "GCS with Real-time Video + AI Inference"
+      },
+      "category": "gcs",
+      "status": {
+        "tr": "Geliştiriliyor",
+        "en": "In development"
+      },
+      "summary": {
+        "tr": "Qt ve C++ tabanlı, modüler hibrit mimarili (C++ / Python / QML) profesyonel GCS uygulaması. Canlı video akışı, AI tabanlı nesne takibi ve MAVLink üzerinden çift yönlü komut/telemetri yönetimi.",
+        "en": "Professional GCS built on Qt and C++ with a modular hybrid architecture (C++ / Python / QML). Live video streaming, AI-based object tracking, and bidirectional command/telemetry management via MAVLink."
+      },
+      "highlights": [
+        {
+          "tr": "Canlı video akışı + YOLO tabanlı gerçek zamanlı nesne tespiti",
+          "en": "Live video stream + YOLO-based real-time object detection"
+        },
+        {
+          "tr": "Kayıtlı video analizi ve geçmiş uçuş verisi incelemesi",
+          "en": "Recorded video analysis and historical flight data review"
+        },
+        {
+          "tr": "İHA komut arayüzü: görev planlama ve otonom/manuel komut",
+          "en": "UAV command interface: mission planning and autonomous/manual commands"
+        },
+        {
+          "tr": "MAVLink çift yönlü: telemetri + kontrol sinyalleri",
+          "en": "Bidirectional MAVLink: telemetry + control signal management"
+        },
+        {
+          "tr": "Comms / video / inference / UI thread'leri birbirinden izole",
+          "en": "Comms / video / inference / UI threads fully isolated"
+        },
+        {
+          "tr": "Backpressure stratejisi: inference kuyruğu dolsa da UI responsive",
+          "en": "Backpressure strategy: UI stays responsive even under inference load"
+        },
+        {
+          "tr": "Modüler mimari: C++ core + Python AI + QML arayüz",
+          "en": "Modular architecture: C++ core + Python AI + QML interface"
+        }
+      ],
+      "stack": [
+        "C++",
+        "Python",
+        "Qt / QML",
+        "GStreamer / FFmpeg",
+        "YOLO",
+        "MAVLink"
+      ],
+      "media": [
+        {
+          "type": "image",
+          "src": "ULTIMATE_COMBO.png",
+          "poster": "",
+          "caption": {
+            "tr": "GCS: Real-time Video + AI Inference Interface",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "GCS_v1 Video",
+            "en": ""
+          },
+          "gallery": true
+        },
+        {
+          "type": "video",
+          "src": "https://drive.google.com/file/d/1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk/view?usp=sharing",
+          "poster": "",
+          "caption": {
+            "tr": "GCS_v2 Video",
+            "en": ""
+          },
+          "gallery": true
+        }
+      ],
+      "links": []
+    }
+  ],
+  "skills": [
+    {
+      "title": {
+        "tr": "Programlama & Yazılım Mühendisliği",
+        "en": "Programming & Software Engineering"
+      },
+      "items": [
+        {
+          "tr": "C++ · C# · Python · Java · Ruby",
+          "en": ""
+        },
+        {
+          "tr": "Veri yapıları & algoritmalar",
+          "en": "Data structures & algorithms"
+        },
+        {
+          "tr": "Eşzamanlılık ve çok iş parçacığı",
+          "en": "Concurrency and multithreading"
+        },
+        {
+          "tr": "Ağ temelleri (UDP / TCP)",
+          "en": "Networking fundamentals (UDP / TCP)"
+        },
+        {
+          "tr": "Test: birim/entegrasyon · profiling · hata ayıklama",
+          "en": "Testing: unit/integration · profiling · debugging"
+        },
+        {
+          "tr": "Microsoft SQL Server",
+          "en": ""
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Yapay Zeka & Bilgisayarlı Görü",
+        "en": "AI & Computer Vision"
+      },
+      "items": [
+        {
+          "tr": "OpenCV: görüntü işleme, maskeleme, video akışı",
+          "en": "OpenCV: image processing, masking, video stream"
+        },
+        {
+          "tr": "YOLOv5/v7/v8/v11 nesne tespiti pipeline",
+          "en": "YOLOv5/v7/v8/v11 object detection pipeline"
+        },
+        {
+          "tr": "Veri seti toplama, etiketleme, model eğitimi",
+          "en": "Dataset collection, labeling, model training"
+        },
+        {
+          "tr": "Scikit-learn · Zemberek NLP",
+          "en": ""
+        },
+        {
+          "tr": "Gerçek zamanlı inference: MAVLink entegrasyonu",
+          "en": "Real-time inference: MAVLink integration"
+        },
+        {
+          "tr": "Metrikler: precision/recall · gecikme · FPS",
+          "en": "Metrics: precision/recall · latency · FPS"
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Simülasyon & Kontrol Sistemleri",
+        "en": "Simulation & Control Systems"
+      },
+      "items": [
+        {
+          "tr": "ArduPilot · PX4 · Gazebo · ROS",
+          "en": ""
+        },
+        {
+          "tr": "FlightGear · JSBSim",
+          "en": ""
+        },
+        {
+          "tr": "SITL architectures",
+          "en": ""
+        },
+        {
+          "tr": "MAVLink · MissionPlanner",
+          "en": ""
+        },
+        {
+          "tr": "Guidance Algorithms",
+          "en": ""
+        },
+        {
+          "tr": "Uçuş Sonlandırma Algoritması (FTA)",
+          "en": "Flight Termination Algorithm (FTA)"
+        },
+        {
+          "tr": "Telemetri ve log analizi",
+          "en": "Telemetry and log analysis"
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Oyun Geliştirme",
+        "en": "Game Development"
+      },
+      "items": [
+        {
+          "tr": "Unity motoru: oynanış sistemleri & motor mantığı",
+          "en": "Unity engine: gameplay systems & engine logic"
+        },
+        {
+          "tr": "Shader Graph: özel materyal geliştirme",
+          "en": "Shader Graph: custom material development"
+        },
+        {
+          "tr": "Fizik entegrasyonu",
+          "en": "Physics integration"
+        },
+        {
+          "tr": "RenderTexture tabanlı dinamik sistemler",
+          "en": "RenderTexture-based dynamic systems"
+        },
+        {
+          "tr": "Performans optimizasyonu ve profiling",
+          "en": "Performance optimization and profiling"
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Diller",
+        "en": "Languages"
+      },
+      "items": [
+        {
+          "tr": "İngilizce · B2",
+          "en": "English · B2"
+        },
+        {
+          "tr": "Almanca · A1",
+          "en": "German · A1"
+        },
+        {
+          "tr": "Japonca · A1",
+          "en": "Japanese · A1"
+        }
+      ]
+    },
+    {
+      "title": {
+        "tr": "Araçlar & Framework'ler",
+        "en": "Tools & Frameworks"
+      },
+      "items": [
+        {
+          "tr": "Git · CMake · Docker",
+          "en": ""
+        },
+        {
+          "tr": "GStreamer · FFmpeg",
+          "en": ""
+        },
+        {
+          "tr": "Qt / QML · PyQt5/6",
+          "en": ""
+        },
+        {
+          "tr": "Linux · Android Studio",
+          "en": ""
+        },
+        {
+          "tr": "Wireshark · Contiki",
+          "en": ""
+        },
+        {
+          "tr": "BeautifulSoup · Tkinter",
+          "en": ""
+        },
+        {
+          "tr": "JADX-GUI · MS Office",
+          "en": ""
+        },
+        {
+          "tr": "MissionPlanner · FlightGear",
+          "en": ""
+        }
+      ]
+    }
+  ],
+  "vision": [
+    {
+      "title": {
+        "tr": "Amaç",
+        "en": "Purpose"
+      },
+      "text": {
+        "tr": "Zaman ve kaynak yönetimi benim için yalnızca teknik bir gereklilik değil, bir çalışma prensibi. Çocukluğumdan beri oyun oynarken hep “bu sistem nasıl çalışıyor?” sorusunu sordum. Bugün ise sadece anlamakla yetinmiyor, kendi sistemlerimi tasarlıyor ve fikirlerimi çalışan ürünlere dönüştürüyorum.",
+        "en": "Time and resource management are not just technical requirements for me; they are core working principles. Since childhood, whenever I played games, I kept asking myself, “How does this system work?” Today, I no longer stop at understanding systems. I design my own and turn ideas into working products."
+      }
+    },
+    {
+      "title": {
+        "tr": "Güvenilirlik",
+        "en": "Reliability"
+      },
+      "text": {
+        "tr": "Disiplinli çalışmayı temel ilke olarak görürüm. Varsayımlar yerine test edilmiş sonuçları tercih ederim. Açık arayüzler, net veri akışı ve tekrar üretilebilir test senaryoları benim için standarttır. Bir sistemin davranışı sürpriz değil, ölçülebilir ve öngörülebilir olmalıdır.",
+        "en": "I treat discipline as a fundamental principle. I prefer validated results over assumptions. Clear interfaces, transparent data flow, and reproducible test scenarios are my standard. A system’s behavior should not be a surprise; it should be measurable and predictable."
+      }
+    },
+    {
+      "title": {
+        "tr": "Mimari",
+        "en": "Architecture"
+      },
+      "text": {
+        "tr": "Basit ve okunabilir sistemler kurarım. Gereksiz karmaşıklık yerine ölçeklenebilir ve sürdürülebilir yapı oluşturmak önceliğimdir. Sensör verisi, gerçek zamanlı işleme ve kullanıcı deneyimi uyum içinde çalışmalıdır. Düzenli kod, düzenli düşüncenin doğal sonucudur.",
+        "en": "I build simple and readable systems. Instead of unnecessary complexity, I prioritize scalable and sustainable structures. Sensor data, real-time processing, and user experience should operate in harmony. Clean code is the natural outcome of structured thinking."
+      }
+    }
+  ],
+  "experience": [
+    {
+      "visible": true,
+      "company": {
+        "tr": "DROHYTECH Teknoloji",
+        "en": ""
+      },
+      "role": {
+        "tr": "Software Development Engineer",
+        "en": ""
+      },
+      "desc": {
+        "tr": "Sabit kanatlı İHA'larda uçuş kontrol, simülasyon ve GCS geliştirme. Görüntü işleme, makine öğrenimi ve otonom karar verme sistemlerini uçuş yazılımlarına entegre ederek gerçek zamanlı görev yürütme kabiliyeti kazandırdı. FlightGear, JSBSim, ArduPilot, PX4 ve Gazebo tabanlı simülasyonlar ile Flight Termination Algorithm (FTA) tasarımı. Savunma sanayi odaklı hibrit mimariler (C++ / Python / QML) üzerinde profesyonel GCS geliştirme.",
+        "en": "Flight control, simulation, and GCS development for fixed-wing UAVs. Integrated computer vision, machine learning, and autonomous decision-making into flight software for real-time mission execution. Simulation work with FlightGear, JSBSim, ArduPilot, PX4, and Gazebo, including Flight Termination Algorithm (FTA) design. Professional GCS development on defense-grade hybrid architectures (C++ / Python / QML)."
+      },
+      "start": "16.05.2025",
+      "end": "",
+      "current": true
+    },
+    {
+      "visible": true,
+      "company": {
+        "tr": "BITES Defence & Aerospace",
+        "en": ""
+      },
+      "role": {
+        "tr": "Stajyer",
+        "en": "Intern"
+      },
+      "desc": {
+        "tr": "C# kullanarak Primary Flight Display (PFD) uygulaması geliştirdi.",
+        "en": "Developed a Primary Flight Display (PFD) application using C#."
+      },
+      "start": "31.07.2023",
+      "end": "26.09.2023",
+      "current": false
+    },
+    {
+      "visible": true,
+      "company": {
+        "tr": "Ondokuz Mayıs Üniversitesi",
+        "en": "Ondokuz Mayıs University"
+      },
+      "role": {
+        "tr": "Bilgisayar Mühendisliği, Lisans",
+        "en": "Computer Engineering, B.Sc."
+      },
+      "desc": {
+        "tr": "GPA: 2.89 / 4.00",
+        "en": ""
+      },
+      "start": "2020",
+      "end": "2025",
+      "current": false
+    }
+  ],
+  "gallery": [],
+  "cv": [
+    {
+      "title": {
+        "tr": "Türkçe özgeçmiş",
+        "en": "Turkish resume"
+      },
+      "note": {
+        "tr": "PDF",
+        "en": ""
+      },
+      "file": "CanYilmaz_CV_TR.pdf"
+    },
+    {
+      "title": {
+        "tr": "İngilizce özgeçmiş",
+        "en": "English resume"
+      },
+      "note": {
+        "tr": "PDF",
+        "en": ""
+      },
+      "file": "CanYilmaz_CV_EN.pdf"
+    }
+  ],
+  "contact": {
+    "title": {
+      "tr": "Birlikte bir şeyler inşa edelim.",
+      "en": "Let's build something real."
+    },
+    "text": {
+      "tr": "Oyun geliştirme, simülasyon sistemleri veya otonom yazılım üzerine çalışan birini arıyorsanız benimle iletişime geçebilirsiniz.",
+      "en": "If you're looking for an engineer in game dev, simulation systems or autonomous software, let's talk."
+    },
+    "links": [
+      {
+        "label": {
+          "tr": "E-posta",
+          "en": "Email"
+        },
+        "text": "canyyilmaz552@gmail.com",
+        "url": "mailto:canyyilmaz552@gmail.com"
+      },
+      {
+        "label": {
+          "tr": "Telefon",
+          "en": "Phone"
+        },
+        "text": "+90 531 528 89 10",
+        "url": "tel:+905315288910"
+      },
+      {
+        "label": {
+          "tr": "LinkedIn",
+          "en": ""
+        },
+        "text": "Can Yılmaz",
+        "url": "https://www.linkedin.com/in/can-y%C4%B1lmaz-790390264"
+      },
+      {
+        "label": {
+          "tr": "GitHub",
+          "en": ""
+        },
+        "text": "CanYilmaz52",
+        "url": "https://github.com/CanYilmaz52"
+      }
+    ]
+  },
+  "footer": {
+    "text": {
+      "tr": "© 2026 Can Yılmaz",
+      "en": ""
+    },
+    "status": {
+      "tr": "Fırsatlara açık",
+      "en": "Available for opportunities"
+    }
+  },
+  "labels": {
+    "all": {
+      "tr": "Tümü",
+      "en": "All"
+    },
+    "details": {
+      "tr": "Teknik ayrıntılar",
+      "en": "Technical details"
+    },
+    "current": {
+      "tr": "Devam ediyor",
+      "en": "Ongoing"
+    },
+    "open": {
+      "tr": "Görüntüle",
+      "en": "View"
+    },
+    "download": {
+      "tr": "İndir",
+      "en": "Download"
+    }
+  }
+}
