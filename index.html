@@ -99,6 +99,34 @@
 <ul class="stack"><li>Python</li><li>FlightGear</li><li>MAVLink</li><li>Kamikaze</li><li>Guidance Algorithms</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">FlightGear + ArduPilot SITL + JSBSim simülasyon ortamında, sabit kanatlı bir İHA için otonom hedef tespiti, yönelme ve hassas yaklaşma manevraları gerçekleştiren bir kontrol sistemi geliştirdim; Python ve pymavlink ile CRUISE → ALIGN → ROLL_OUT → DIVE fazlarından oluşan bir durum makinesi (FSM) tasarladım.</span><span data-l="en" lang="en">Developed a control system for a fixed-wing UAV in a FlightGear + ArduPilot SITL + JSBSim simulation environment, enabling autonomous target detection, guidance, and precision approach maneuvers. Designed a Python/pymavlink-based Finite State Machine (FSM) consisting of CRUISE → ALIGN → ROLL_OUT → DIVE phases.</span></li><li><span data-l="tr" lang="tr">Line-of-Sight (LOS) tabanlı sürekli açı takibi ve Proportional Navigation (ProNav) güdüm algoritmalarını uyguladım; hedef hız tahmini ve gelecekteki konum kestirimi (lead-time prediction) ile kapanma hızına dayalı dinamik zamanlama geliştirdim.</span><span data-l="en" lang="en">Implemented continuous Line-of-Sight (LOS) angle tracking and Proportional Navigation (ProNav) guidance algorithms. Added target velocity estimation and lead-time prediction to enable dynamic timing based on closing velocity.</span></li><li><span data-l="tr" lang="tr">PID kontrolcülerdeki osilasyon problemlerini low-pass rate filtreleme ve faz-bazlı kazanç ayarlamalarıyla çözdüm; sabit hedefe yaklaşma hassasiyetini 300-900 m seviyesinden 13-30 m seviyesine indirdim.</span><span data-l="en" lang="en">Resolved PID controller oscillation issues through low-pass rate filtering and phase-based gain tuning, improving fixed-target approach accuracy from approximately 300-900 m to 13-30 m.</span></li><li><span data-l="tr" lang="tr">Telemetri veri akışını, ilk aşamadaki Telnet tabanlı senkron okumadan (~1Hz) FlightGear native UDP protokolüne geçirerek ~20Hz gerçek zamanlı, düşük gecikmeli hale getirdim.</span><span data-l="en" lang="en">Reworked the telemetry data pipeline from an initial Telnet-based synchronous approach (~1 Hz) to FlightGear&#39;s native UDP protocol, achieving approximately 20 Hz real-time communication with lower latency.</span></li><li><span data-l="tr" lang="tr">JSBSim uçuş dinamiği modelinde eksik aerodinamik stabilite türevlerini (Clp, Cmq, Cnr, Cmalpha, Clbeta, Cnbeta) tanımlayarak uçağın doğal kararlılığını sağladım; Euler açısı tekilliği, rudder-roll aerodinamik kuplajı ve LOS hesaplama tekilliği gibi kök nedenleri tespit edip feed-forward kompanzasyon ve kademeli kazanç geçişleriyle çözdüm.</span><span data-l="en" lang="en">Defined missing aerodynamic stability derivatives (Clp, Cmq, Cnr, Cmalpha, Clbeta, Cnbeta) in the JSBSim flight dynamics model to improve the aircraft&#39;s natural stability. Identified and addressed root causes including Euler-angle singularities, rudder-roll aerodynamic coupling, and LOS calculation singularities using feed-forward compensation and gradual gain transitions.</span></li><li><span data-l="tr" lang="tr">Blender&#39;da 3D hedef modeli hazırlayıp FlightGear AI senaryo sistemine entegre ettim; ArduPilot SITL parametre ve motor/frame konfigürasyonlarını (plane-jet frame, AUTOTUNE) uçuş performans hedeflerine göre optimize ettim.</span><span data-l="en" lang="en">Created a 3D target model in Blender and integrated it into FlightGear&#39;s AI scenario system. Optimized ArduPilot SITL parameters and engine/frame configurations, including the plane-jet frame and AUTOTUNE settings, based on flight performance requirements</span></li></ul></details>
     </div>
   </article>
+  <article class="project " id="pmxyq19iz" data-cat="gcs">
+    <div class="p-media">
+      <button class="tile lead" type="button" data-kind="image" data-full="images/sentilion.webp" data-cat="gcs" data-cap-tr="" data-cap-en="" aria-label="Medya">
+  <img src="images/sentilion.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+
+    </div>
+    <div class="p-text">
+      <h3>Sentilion</h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Yer kontrol istasyonu</span><span data-l="en" lang="en">Ground control station</span> <span class="badge"><span data-l="tr" lang="tr">Geliştirildi</span><span data-l="en" lang="en">Developed</span></span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>Drohytech için geliştirilen Yer Kontrol İstasyonu Yazılımı</p></div><div data-l="en" lang="en"><p>Ground Control Station Software developed for Drohytech</p></div></div>
+<ul class="stack"><li>C++</li><li>Qt 6</li><li>QML</li><li>MAVLink</li><li>ArduPilot</li><li>GStreamer</li><li>CMake</li><li>LLM</li><li>FlightGear</li><li>Tracking Assist from LOKUS</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">Qt 6 / C++ ve QML ile, MAVLink üzerinden telemetri, komut ve parametre yönetimi yapan sıfırdan bir yer kontrol yazılımı<br></span><span data-l="en" lang="en">Ground control software built from scratch in Qt 6 / C++ and QML, handling telemetry, commands and parameters over MAVLink<br></span></li><li><span data-l="tr" lang="tr">Waypoint, irtifa profili, poligon geofence ve rally noktalarıyla görev planlama; çevrimdışı harita desteği</span><span data-l="en" lang="en">Mission planning with waypoints, elevation profile, polygon geofences and rally points; offline map support</span></li><li><span data-l="tr" lang="tr">GStreamer ile düşük gecikmeli H.264 video akışı ve uçuş HUD&#39;u, ikinci monitörde ayrılabilir video penceresi</span><span data-l="en" lang="en">Low-latency H.264 video via GStreamer with a flight HUD, detachable to a second monitor</span></li><li><span data-l="tr" lang="tr">Doğal dili araç komutlarına çeviren, yerel LLM üzerinde çalışan ve her kritik komutta operatör onayı isteyen yapay zeka asistanı</span><span data-l="en" lang="en">AI assistant that turns plain-language instructions into vehicle commands on a local LLM, with operator confirmation for every critical command</span></li><li><span data-l="tr" lang="tr">Her uçuşu otomatik kaydedip grafik, olay günlüğü ve özet metriklerle tekrar oynatan uçuş analizi modülü</span><span data-l="en" lang="en">Flight analysis module that automatically records every flight and replays it with charts, an event log and summary metrics</span></li><li><span data-l="tr" lang="tr">LOKUS gimbal takip sistemiyle entegrasyon: hedef takip verisiyle GUIDED modda otomatik görsel takip</span><span data-l="en" lang="en">Integration with the LOKUS gimbal tracker: automatic visual follow in GUIDED mode using target tracking data</span></li><li><span data-l="tr" lang="tr">Canlı izleme; ArduPilot SITL ve FlightGear ile doğrulandı</span><span data-l="en" lang="en">Live monitoring; validated with ArduPilot SITL and FlightGear</span></li></ul></details>
+    </div>
+  </article>
+  <article class="project " id="pmxyqclsr" data-cat="cv">
+    <div class="p-media">
+      <button class="tile lead" type="button" data-kind="image" data-full="images/lokus-fair-poster-genis-aci.webp" data-cat="cv" data-cap-tr="" data-cap-en="" aria-label="Medya">
+  <img src="images/lokus-2.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+
+    </div>
+    <div class="p-text">
+      <h3>LOKUS</h3>
+      <p class="p-cat"><span data-l="tr" lang="tr">Bilgisayarlı görü</span><span data-l="en" lang="en">Computer vision</span> <span class="badge"><span data-l="tr" lang="tr">Geliştirildi/Devam Ediyor</span><span data-l="en" lang="en">Developed/On Going</span></span></p>
+      <div class="p-sum"><div data-l="tr" lang="tr"><p>AAES için geliştirilen takip yazılımı</p></div><div data-l="en" lang="en"><p>Tracking Software developed for AAES</p></div></div>
+<ul class="stack"><li>PySide6</li><li>Python</li><li>OpenCV</li><li>YOLO</li><li>ByteTrack</li><li>Hailo</li><li>Raspberry Pi</li><li>Kalman Filter</li><li>UDP</li><li>MAVLink</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">YOLO ile tespit, ByteTrack ile çoklu hedef takibi, Hailo-8L üzerinde donanım hızlandırma</span><span data-l="en" lang="en">YOLO detection, ByteTrack multi-object tracking, Hailo-8L hardware acceleration</span></li><li><span data-l="tr" lang="tr">Durum makinesiyle kilit yönetimi: arama, yakalama, kilit, kayıp</span><span data-l="en" lang="en">State-machine lock logic: search, acquire, lock, lost</span></li><li><span data-l="tr" lang="tr">Kalman tahmini ve hibrit görsel takipçi ile kısa süreli kayıplarda hedefi sürdürme</span><span data-l="en" lang="en">Kalman prediction and a hybrid visual tracker to ride through short target losses</span></li><li><span data-l="tr" lang="tr">Gimbal hareketine göre takip durumunu telafi ederek ID kopmalarını azaltma</span><span data-l="en" lang="en">Camera-motion compensation keeps track IDs stable while the gimbal moves</span></li><li><span data-l="tr" lang="tr">Gimbal&#39;den bağımsız kontrol katmanı: PID tabanlı sürekli kontrol ve kenar tabanlı adım kontrolü, hız ve ivme sınırlı</span><span data-l="en" lang="en">Gimbal-independent control layer: PID-based continuous control and edge-step control, with rate and acceleration limits</span></li><li><span data-l="tr" lang="tr">Otomatik FOV ve yön kalibrasyonu: lens, servo veya gimbal değişse de tek tıkla yeniden ayarlanır</span><span data-l="en" lang="en">Automatic FOV and axis-direction calibration: re-run it in one click after changing the lens, servo or gimbal</span></li><li><span data-l="tr" lang="tr">Takılabilir gimbal sürücüleri: STM32 Nucleo (seri), Gimbal kamera (UDP) ve donanımsız test için sanal gimbal</span><span data-l="en" lang="en">Pluggable gimbal drivers: STM32 Nucleo (serial), Gimbal camera (UDP) and a virtual gimbal for hardware-free testing</span></li><li><span data-l="tr" lang="tr">Ortak sanal açı modeli sayesinde farklı gimbalların mekanik aralıkları ve yönleri ayarlardan tanımlanır</span><span data-l="en" lang="en">A common virtual-angle model lets each gimbal&#39;s mechanical range and axis direction be defined in settings</span></li><li><span data-l="tr" lang="tr">Windows, Linux ve macOS&#39;ta çalışır</span><span data-l="en" lang="en">Runs on Windows, Linux and macOS</span></li></ul></details>
+    </div>
+  </article>
   <article class="project " id="p2" data-cat="game">
     <div class="p-media">
       <button class="tile lead" type="button" data-kind="image" data-full="princess-1.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
@@ -126,7 +154,7 @@
 </div>
     </div>
     <div class="p-text">
-      <h3>Princess (2D Metroidvania)</h3>
+      <h3>Princess Game</h3>
       <p class="p-cat"><span data-l="tr" lang="tr">Oyun geliştirme</span><span data-l="en" lang="en">Game development</span> <span class="badge"><span data-l="tr" lang="tr">Geliştiriliyor</span><span data-l="en" lang="en">In development</span></span></p>
       <div class="p-sum"><div data-l="tr" lang="tr"><p>Unity 6 ve C# kullanarak baştan sona geliştirmekte olduğum, pixel art tarzında 2D metroidvania platform oyunu. Proje; çift zıplama, sınırlı şarjlı dash, duvar kayma/zıplama ve yönlü parry sistemi gibi tam donanımlı bir hareket/kombat mimarisi üzerine kurulmuştur. Oyun, kraliçesi tarafından karanlığa sürüklenmiş büyülü bir krallıkta geçiyor: Kötü Kraliçe, prensesin anılarını parça parça kırıp dünyaya saçmış. Oyuncu orman, kristal mağaralar, mahzen ve son olarak saray bölümlerinde ilerleyerek bu anı parçalarını (shard) topluyor; her parça toplandığında bir fotoğraf bulmaca gibi yavaşça açılıyor. Dört bölümün her birinde farklı saldırı paternlerine sahip, faz geçişli mini boss&#39;lar bulunuyor; oyun, Saray&#39;da Kötü Kraliçe ile final boss savaşında doruğa ulaşıyor. Prenses tüm bölümleri ve Kraliçe&#39;yi yenerse, hayatının aşkını ruhlar aleminden geri kazanıyor.</p></div><div data-l="en" lang="en"><p>A fully self-developed 2D pixel-art metroidvania platformer built in Unity 6 with C#. The project features a complete movement and combat architecture: double jump, charge-based dash, wall slide/wall jump, and a directional parry system. The story follows a princess in an enchanted kingdom corrupted by a Dark Queen, who has shattered the princess&#39;s memories and scattered them across the world. The player progresses through four distinct regions (an enchanted forest, crystal caves, an underground crypt, and a final palace), collecting memory shards that gradually reveal a fragmented photograph puzzle as more pieces are found. Each region ends with a multi-phase mini-boss with unique attack patterns, culminating in a final showdown with the Dark Queen herself in the palace. If the princess overcomes every region and defeats the Queen, she reclaims the love of her life from the realm of spirits.</p></div></div>
 <ul class="stack"><li>Unity 6</li><li>C#</li><li>New Input System</li><li>Cinemachine</li><li>2D Animation</li><li>Tilemap</li><li>JSON Save System</li></ul>      <details><summary><span data-l="tr" lang="tr">Teknik ayrıntılar</span><span data-l="en" lang="en">Technical details</span></summary><ul><li><span data-l="tr" lang="tr">Çift zıplama, coyote-time/jump-buffer destekli zıplama sistemi</span><span data-l="en" lang="en">Double jump with coyote-time and jump-buffer support</span></li><li><span data-l="tr" lang="tr">Şarj tabanlı dash sistemi (sınırlı kullanım, checkpoint/boss odasında yenilenir)</span><span data-l="en" lang="en">Charge-based dash system (limited uses, refilled at checkpoints/boss arenas)</span></li><li><span data-l="tr" lang="tr">Duvar kayma, duvar zıplama ve yönlü kılıç/parry kombat mekaniği</span><span data-l="en" lang="en">Wall slide, wall jump, and directional sword/parry combat mechanics</span></li><li><span data-l="tr" lang="tr">Faz geçişli, her biri farklı saldırı paternine sahip boss mimarisi (BossBase abstract sistem)</span><span data-l="en" lang="en">Phase-transition boss architecture with unique attack patterns per boss (abstract BossBase system)</span></li><li><span data-l="tr" lang="tr">Animator tabanlı düşman yapay zekası: devriye, uçan ve menzilli düşman tipleri</span><span data-l="en" lang="en">Animator-driven enemy AI: patrol, flying, and ranged enemy archetypes</span></li><li><span data-l="tr" lang="tr">Parça toplama tabanlı anı/fotoğraf bulmaca sistemi (Journal UI ile görüntülenir)</span><span data-l="en" lang="en">Shard-collection memory/photo puzzle system (viewable via in-game Journal UI)</span></li><li><span data-l="tr" lang="tr">JSON tabanlı çoklu slot kayıt/yükleme sistemi (GameManager + SaveSystem)</span><span data-l="en" lang="en">JSON-based multi-slot save/load system (GameManager + SaveSystem)</span></li><li><span data-l="tr" lang="tr">Yerçekimi ters çevirme bölgeleri, basınç düğmesi ve nesne taşıma bulmacaları</span><span data-l="en" lang="en">Gravity-flip zones, pressure-plate puzzles, and pickup/carry object mechanics</span></li><li><span data-l="tr" lang="tr">Cinemachine ile sinematik açılış zoom&#39;u ve takip kamerası</span><span data-l="en" lang="en">Cinemachine-driven cinematic intro zoom and follow camera</span></li><li><span data-l="tr" lang="tr">Tilemap tabanlı seviye tasarımı ve katmanlı parallax arka plan sistemi</span><span data-l="en" lang="en">Tilemap-based level design with layered parallax background system</span></li><li><span data-l="tr" lang="tr">Hasar veren zeminler, hareketli platformlar ve hasar sayısı (damage number) UI&#39;ı</span><span data-l="en" lang="en">Hazard zones, moving platforms, and floating damage number UI</span></li></ul></details>
@@ -151,10 +179,10 @@
   <img src="carwash-5.jpeg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 </button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl/preview" data-cat="game" data-cap-tr="Car Wash Demo Video" data-cap-en="Car Wash Demo Video" aria-label="Car Wash Demo Video">
-  <img src="https://drive.google.com/thumbnail?id=1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1C3eIg3MGQMid6v3RbBlvzt2A2D4Xwtu2/preview" data-cat="game" data-cap-tr="Car Paint Demo Video 2" data-cap-en="Car Paint Demo Video 2" aria-label="Car Paint Demo Video 2">
-  <img src="https://drive.google.com/thumbnail?id=1C3eIg3MGQMid6v3RbBlvzt2A2D4Xwtu2&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1C3eIg3MGQMid6v3RbBlvzt2A2D4Xwtu2.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 </div>
     </div>
@@ -180,25 +208,25 @@
 </button>
 
       <div class="strip"><button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9/preview" data-cat="cv" data-cap-tr="Tank-Plane-Human Detecting + Tracking" data-cap-en="Tank-Plane-Human Detecting + Tracking" aria-label="Tank-Plane-Human Detecting + Tracking">
-  <img src="https://drive.google.com/thumbnail?id=1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1z67UuzHLYBQu-Tm9FbC7kFJR6uqDyyEA/preview" data-cat="cv" data-cap-tr="Crowded Road Detecting + Tracking" data-cap-en="Crowded Road Detecting + Tracking" aria-label="Crowded Road Detecting + Tracking">
-  <img src="https://drive.google.com/thumbnail?id=1z67UuzHLYBQu-Tm9FbC7kFJR6uqDyyEA&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1z67UuzHLYBQu-Tm9FbC7kFJR6uqDyyEA.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1wEhZxV3zJNh2LcVheD0E4jXZeDYmK-0R/preview" data-cat="cv" data-cap-tr="Jet Detecting + Tracking" data-cap-en="Jet Detecting + Tracking" aria-label="Jet Detecting + Tracking">
-  <img src="https://drive.google.com/thumbnail?id=1wEhZxV3zJNh2LcVheD0E4jXZeDYmK-0R&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1wEhZxV3zJNh2LcVheD0E4jXZeDYmK-0R.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1pu5R4JCZ0dSeaUaWZR2txzXBmn7RFV_d/preview" data-cat="cv" data-cap-tr="Birdview Detecting + Tracking" data-cap-en="Birdview Detecting + Tracking" aria-label="Birdview Detecting + Tracking">
-  <img src="https://drive.google.com/thumbnail?id=1pu5R4JCZ0dSeaUaWZR2txzXBmn7RFV_d&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1pu5R4JCZ0dSeaUaWZR2txzXBmn7RFV_d.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1b39yQakvHHEDPGP2jsblenWo4SmjxeaP/preview" data-cat="cv" data-cap-tr="Car Traffic Detecting + Tracking" data-cap-en="Car Traffic Detecting + Tracking" aria-label="Car Traffic Detecting + Tracking">
-  <img src="https://drive.google.com/thumbnail?id=1b39yQakvHHEDPGP2jsblenWo4SmjxeaP&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1b39yQakvHHEDPGP2jsblenWo4SmjxeaP.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1DrHOThptEQtadYqsqH3jXUZSxmmRanYV/preview" data-cat="cv" data-cap-tr="Airport Detecting + Tracking" data-cap-en="Airport Detecting + Tracking" aria-label="Airport Detecting + Tracking">
-  <img src="https://drive.google.com/thumbnail?id=1DrHOThptEQtadYqsqH3jXUZSxmmRanYV&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1DrHOThptEQtadYqsqH3jXUZSxmmRanYV.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1AIouRP_DvyBLONqvtkbTzuXztQNgsqjB/preview" data-cat="cv" data-cap-tr="Fire &amp; Jets Detecting + Tracking" data-cap-en="Fire &amp; Jets Detecting + Tracking" aria-label="Fire &amp; Jets Detecting + Tracking">
-  <img src="https://drive.google.com/thumbnail?id=1AIouRP_DvyBLONqvtkbTzuXztQNgsqjB&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1AIouRP_DvyBLONqvtkbTzuXztQNgsqjB.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 </div>
     </div>
@@ -216,7 +244,7 @@
 </button>
 
       <div class="strip"><button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy/preview" data-cat="sim" data-cap-tr="FlightGear + ArduPlane + YOLO Video" data-cap-en="FlightGear + ArduPlane + YOLO Video" aria-label="FlightGear + ArduPlane + YOLO Video">
-  <img src="https://drive.google.com/thumbnail?id=1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 </div>
     </div>
@@ -234,7 +262,7 @@
 </button>
 
       <div class="strip"><button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON/preview" data-cat="sim" data-cap-tr="Gazebo + ROS + YOLO Test Video" data-cap-en="Gazebo + ROS + YOLO Test Video" aria-label="Gazebo + ROS + YOLO Test Video">
-  <img src="https://drive.google.com/thumbnail?id=1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 </div>
     </div>
@@ -252,10 +280,10 @@
 </button>
 
       <div class="strip"><button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls/preview" data-cat="gcs" data-cap-tr="GCS_v1 Video" data-cap-en="GCS_v1 Video" aria-label="GCS_v1 Video">
-  <img src="https://drive.google.com/thumbnail?id=1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk/preview" data-cat="gcs" data-cap-tr="GCS_v2 Video" data-cap-en="GCS_v2 Video" aria-label="GCS_v2 Video">
-  <img src="https://drive.google.com/thumbnail?id=1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 </div>
     </div>
@@ -332,6 +360,12 @@
   <div class="grid"><button class="tile " type="button" data-kind="image" data-full="DivePhoto.png" data-cat="guidance" data-cap-tr="Autonomous Target Guidance and Guidance Algorithms" data-cap-en="Autonomous Target Guidance and Guidance Algorithms" aria-label="Autonomous Target Guidance and Guidance Algorithms">
   <img src="DivePhoto.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 </button>
+<button class="tile " type="button" data-kind="image" data-full="images/sentilion.webp" data-cat="gcs" data-cap-tr="Sentilion" data-cap-en="Sentilion" aria-label="Sentilion">
+  <img src="images/sentilion.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
+<button class="tile " type="button" data-kind="image" data-full="images/lokus-fair-poster-genis-aci.webp" data-cat="cv" data-cap-tr="LOKUS" data-cap-en="LOKUS" aria-label="LOKUS">
+  <img src="images/lokus-2.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+</button>
 <button class="tile " type="button" data-kind="image" data-full="princess-1.png" data-cat="game" data-cap-tr="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" data-cap-en="Princess (2D Metroidvania), Unity 6, C#, Pixel Art" aria-label="Princess (2D Metroidvania), Unity 6, C#, Pixel Art">
   <img src="princess-1.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 </button>
@@ -369,34 +403,34 @@
   <img src="carwash-5.jpeg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 </button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl/preview" data-cat="game" data-cap-tr="Car Wash Demo Video" data-cap-en="Car Wash Demo Video" aria-label="Car Wash Demo Video">
-  <img src="https://drive.google.com/thumbnail?id=1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1axmxeb9HJUu42rv4mJWCkgm3y8N8jzcl.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="image" data-full="object-tracknig.png" data-cat="cv" data-cap-tr="Real-time Object Detection &amp; Tracking, YOLOv8" data-cap-en="Real-time Object Detection &amp; Tracking, YOLOv8" aria-label="Real-time Object Detection &amp; Tracking, YOLOv8">
   <img src="object-tracknig.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 </button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9/preview" data-cat="cv" data-cap-tr="Tank-Plane-Human Detecting + Tracking" data-cap-en="Tank-Plane-Human Detecting + Tracking" aria-label="Tank-Plane-Human Detecting + Tracking">
-  <img src="https://drive.google.com/thumbnail?id=1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1V0bw5Vk_XQlR47HaiuUkiVn_Uf1Mq0P9.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="image" data-full="flightgear%2Bsitl.png" data-cat="sim" data-cap-tr="FlightGear + ArduPilot SITL Simulation" data-cap-en="FlightGear + ArduPilot SITL Simulation" aria-label="FlightGear + ArduPilot SITL Simulation">
   <img src="flightgear%2Bsitl.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 </button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy/preview" data-cat="sim" data-cap-tr="FlightGear + ArduPlane + YOLO Video" data-cap-en="FlightGear + ArduPlane + YOLO Video" aria-label="FlightGear + ArduPlane + YOLO Video">
-  <img src="https://drive.google.com/thumbnail?id=1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1Umaj3GueNk9WH0fbYMQV5DwAGKBJIsMy.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="image" data-full="gazebo.png" data-cat="sim" data-cap-tr="PX4 + Gazebo + ROS Simulation Testbed" data-cap-en="PX4 + Gazebo + ROS Simulation Testbed" aria-label="PX4 + Gazebo + ROS Simulation Testbed">
   <img src="gazebo.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 </button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON/preview" data-cat="sim" data-cap-tr="Gazebo + ROS + YOLO Test Video" data-cap-en="Gazebo + ROS + YOLO Test Video" aria-label="Gazebo + ROS + YOLO Test Video">
-  <img src="https://drive.google.com/thumbnail?id=1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1ZC5tqXtjkHrXSQF7SMKq6SkDDPyFMbON.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="image" data-full="ULTIMATE_COMBO.png" data-cat="gcs" data-cap-tr="GCS: Real-time Video + AI Inference Interface" data-cap-en="GCS: Real-time Video + AI Inference Interface" aria-label="GCS: Real-time Video + AI Inference Interface">
   <img src="ULTIMATE_COMBO.png" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 </button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls/preview" data-cat="gcs" data-cap-tr="GCS_v1 Video" data-cap-en="GCS_v1 Video" aria-label="GCS_v1 Video">
-  <img src="https://drive.google.com/thumbnail?id=1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1f7NCb7m7uOmtoZQ-bL7NeeqiW5uW9Cls.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 <button class="tile " type="button" data-kind="embed" data-full="https://drive.google.com/file/d/1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk/preview" data-cat="gcs" data-cap-tr="GCS_v2 Video" data-cap-en="GCS_v2 Video" aria-label="GCS_v2 Video">
-  <img src="https://drive.google.com/thumbnail?id=1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk&amp;sz=w1280" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <img src="images/covers/1uxVGG2XUuS-0JN-xesLF13KBkZi8T6kk.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
 <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
 </div>
 
