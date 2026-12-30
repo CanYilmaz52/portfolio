@@ -38,8 +38,8 @@
     {
       "id": "pmxyq1u08",
       "name": {
-        "tr": "Yazılım",
-        "en": "Software"
+        "en": "Software",
+        "tr": "Yazılım"
       }
     }
   ],
@@ -89,7 +89,7 @@
   },
   "cv": [
     {
-      "file": "CanYilmaz_CV_TR.pdf",
+      "file": "files/canyilmaz-cv-2027.pdf",
       "note": {
         "en": "",
         "tr": "PDF"
@@ -100,7 +100,7 @@
       }
     },
     {
-      "file": "CanYilmaz_CV_EN.pdf",
+      "file": "files/canyilmaz-resume-2027.pdf",
       "note": {
         "en": "",
         "tr": "PDF"
@@ -315,49 +315,49 @@
       "visible": true
     },
     {
-      "id": "pmxyq19iz",
-      "visible": true,
-      "title": {
-        "tr": "Sentilion",
-        "en": "Sentilion"
-      },
       "category": "gcs",
-      "status": {
-        "tr": "Geliştirildi/Devam Ediyor",
-        "en": "Developed/On Going"
-      },
-      "summary": {
-        "tr": "Drohytech için geliştirilen Yer Kontrol İstasyonu Yazılımı",
-        "en": "Ground Control Station Software developed for Drohytech"
-      },
       "highlights": [
         {
-          "tr": "Qt 6 / C++ ve QML ile, MAVLink üzerinden telemetri, komut ve parametre yönetimi yapan sıfırdan bir yer kontrol yazılımı\n",
-          "en": "Ground control software built from scratch in Qt 6 / C++ and QML, handling telemetry, commands and parameters over MAVLink\n"
+          "en": "Ground control software built from scratch in Qt 6 / C++ and QML, handling telemetry, commands and parameters over MAVLink\n",
+          "tr": "Qt 6 / C++ ve QML ile, MAVLink üzerinden telemetri, komut ve parametre yönetimi yapan sıfırdan bir yer kontrol yazılımı\n"
         },
         {
-          "tr": "Waypoint, irtifa profili, poligon geofence ve rally noktalarıyla görev planlama; çevrimdışı harita desteği",
-          "en": "Mission planning with waypoints, elevation profile, polygon geofences and rally points; offline map support"
+          "en": "Mission planning with waypoints, elevation profile, polygon geofences and rally points; offline map support",
+          "tr": "Waypoint, irtifa profili, poligon geofence ve rally noktalarıyla görev planlama; çevrimdışı harita desteği"
         },
         {
-          "tr": "GStreamer ile düşük gecikmeli H.264 video akışı ve uçuş HUD'u, ikinci monitörde ayrılabilir video penceresi",
-          "en": "Low-latency H.264 video via GStreamer with a flight HUD, detachable to a second monitor"
+          "en": "Low-latency H.264 video via GStreamer with a flight HUD, detachable to a second monitor",
+          "tr": "GStreamer ile düşük gecikmeli H.264 video akışı ve uçuş HUD'u, ikinci monitörde ayrılabilir video penceresi"
         },
         {
-          "tr": "Doğal dili araç komutlarına çeviren, yerel LLM üzerinde çalışan ve her kritik komutta operatör onayı isteyen yapay zeka asistanı",
-          "en": "AI assistant that turns plain-language instructions into vehicle commands on a local LLM, with operator confirmation for every critical command"
+          "en": "AI assistant that turns plain-language instructions into vehicle commands on a local LLM, with operator confirmation for every critical command",
+          "tr": "Doğal dili araç komutlarına çeviren, yerel LLM üzerinde çalışan ve her kritik komutta operatör onayı isteyen yapay zeka asistanı"
         },
         {
-          "tr": "Her uçuşu otomatik kaydedip grafik, olay günlüğü ve özet metriklerle tekrar oynatan uçuş analizi modülü",
-          "en": "Flight analysis module that automatically records every flight and replays it with charts, an event log and summary metrics"
+          "en": "Flight analysis module that automatically records every flight and replays it with charts, an event log and summary metrics",
+          "tr": "Her uçuşu otomatik kaydedip grafik, olay günlüğü ve özet metriklerle tekrar oynatan uçuş analizi modülü"
         },
         {
-          "tr": "LOKUS gimbal takip sistemiyle entegrasyon: hedef takip verisiyle GUIDED modda otomatik görsel takip",
-          "en": "Integration with the LOKUS gimbal tracker: automatic visual follow in GUIDED mode using target tracking data"
+          "en": "Integration with the LOKUS gimbal tracker: automatic visual follow in GUIDED mode using target tracking data",
+          "tr": "LOKUS gimbal takip sistemiyle entegrasyon: hedef takip verisiyle GUIDED modda otomatik görsel takip"
         },
         {
-          "tr": "Canlı izleme; ArduPilot SITL ve FlightGear ile doğrulandı",
-          "en": "Live monitoring; validated with ArduPilot SITL and FlightGear"
+          "en": "Live monitoring; validated with ArduPilot SITL and FlightGear",
+          "tr": "Canlı izleme; ArduPilot SITL ve FlightGear ile doğrulandı"
+        }
+      ],
+      "id": "pmxyq19iz",
+      "links": [],
+      "media": [
+        {
+          "caption": {
+            "en": "",
+            "tr": ""
+          },
+          "gallery": true,
+          "poster": "",
+          "src": "images/sentilion.webp",
+          "type": "image"
         }
       ],
       "stack": [
@@ -372,72 +372,72 @@
         "FlightGear",
         "Tracking Assist from LOKUS"
       ],
-      "media": [
-        {
-          "type": "image",
-          "src": "images/sentilion.webp",
-          "poster": "",
-          "caption": {
-            "tr": "",
-            "en": ""
-          },
-          "gallery": true
-        }
-      ],
-      "links": []
-    },
-    {
-      "id": "pmxyqclsr",
-      "visible": true,
-      "title": {
-        "tr": "LOKUS",
-        "en": "LOKUS"
-      },
-      "category": "cv",
       "status": {
-        "tr": "Geliştirildi/Devam Ediyor",
-        "en": "Developed/On Going"
+        "en": "Developed/On Going",
+        "tr": "Geliştirildi/Devam Ediyor"
       },
       "summary": {
-        "tr": "AAES için geliştirilen takip yazılımı",
-        "en": "Tracking Software developed for AAES"
+        "en": "Ground Control Station Software developed for Drohytech",
+        "tr": "Drohytech için geliştirilen Yer Kontrol İstasyonu Yazılımı"
       },
+      "title": {
+        "en": "Sentilion",
+        "tr": "Sentilion"
+      },
+      "visible": true
+    },
+    {
+      "category": "cv",
       "highlights": [
         {
-          "tr": "YOLO ile tespit, ByteTrack ile çoklu hedef takibi, Hailo-8L üzerinde donanım hızlandırma",
-          "en": "YOLO detection, ByteTrack multi-object tracking, Hailo-8L hardware acceleration"
+          "en": "YOLO detection, ByteTrack multi-object tracking, Hailo-8L hardware acceleration",
+          "tr": "YOLO ile tespit, ByteTrack ile çoklu hedef takibi, Hailo-8L üzerinde donanım hızlandırma"
         },
         {
-          "tr": "Durum makinesiyle kilit yönetimi: arama, yakalama, kilit, kayıp",
-          "en": "State-machine lock logic: search, acquire, lock, lost"
+          "en": "State-machine lock logic: search, acquire, lock, lost",
+          "tr": "Durum makinesiyle kilit yönetimi: arama, yakalama, kilit, kayıp"
         },
         {
-          "tr": "Kalman tahmini ve hibrit görsel takipçi ile kısa süreli kayıplarda hedefi sürdürme",
-          "en": "Kalman prediction and a hybrid visual tracker to ride through short target losses"
+          "en": "Kalman prediction and a hybrid visual tracker to ride through short target losses",
+          "tr": "Kalman tahmini ve hibrit görsel takipçi ile kısa süreli kayıplarda hedefi sürdürme"
         },
         {
-          "tr": "Gimbal hareketine göre takip durumunu telafi ederek ID kopmalarını azaltma",
-          "en": "Camera-motion compensation keeps track IDs stable while the gimbal moves"
+          "en": "Camera-motion compensation keeps track IDs stable while the gimbal moves",
+          "tr": "Gimbal hareketine göre takip durumunu telafi ederek ID kopmalarını azaltma"
         },
         {
-          "tr": "Gimbal'den bağımsız kontrol katmanı: PID tabanlı sürekli kontrol ve kenar tabanlı adım kontrolü, hız ve ivme sınırlı",
-          "en": "Gimbal-independent control layer: PID-based continuous control and edge-step control, with rate and acceleration limits"
+          "en": "Gimbal-independent control layer: PID-based continuous control and edge-step control, with rate and acceleration limits",
+          "tr": "Gimbal'den bağımsız kontrol katmanı: PID tabanlı sürekli kontrol ve kenar tabanlı adım kontrolü, hız ve ivme sınırlı"
         },
         {
-          "tr": "Otomatik FOV ve yön kalibrasyonu: lens, servo veya gimbal değişse de tek tıkla yeniden ayarlanır",
-          "en": "Automatic FOV and axis-direction calibration: re-run it in one click after changing the lens, servo or gimbal"
+          "en": "Automatic FOV and axis-direction calibration: re-run it in one click after changing the lens, servo or gimbal",
+          "tr": "Otomatik FOV ve yön kalibrasyonu: lens, servo veya gimbal değişse de tek tıkla yeniden ayarlanır"
         },
         {
-          "tr": "Takılabilir gimbal sürücüleri: STM32 Nucleo (seri), Gimbal kamera (UDP) ve donanımsız test için sanal gimbal",
-          "en": "Pluggable gimbal drivers: STM32 Nucleo (serial), Gimbal camera (UDP) and a virtual gimbal for hardware-free testing"
+          "en": "Pluggable gimbal drivers: STM32 Nucleo (serial), Gimbal camera (UDP) and a virtual gimbal for hardware-free testing",
+          "tr": "Takılabilir gimbal sürücüleri: STM32 Nucleo (seri), Gimbal kamera (UDP) ve donanımsız test için sanal gimbal"
         },
         {
-          "tr": "Ortak sanal açı modeli sayesinde farklı gimbalların mekanik aralıkları ve yönleri ayarlardan tanımlanır",
-          "en": "A common virtual-angle model lets each gimbal's mechanical range and axis direction be defined in settings"
+          "en": "A common virtual-angle model lets each gimbal's mechanical range and axis direction be defined in settings",
+          "tr": "Ortak sanal açı modeli sayesinde farklı gimbalların mekanik aralıkları ve yönleri ayarlardan tanımlanır"
         },
         {
-          "tr": "Windows, Linux ve macOS'ta çalışır",
-          "en": "Runs on Windows, Linux and macOS"
+          "en": "Runs on Windows, Linux and macOS",
+          "tr": "Windows, Linux ve macOS'ta çalışır"
+        }
+      ],
+      "id": "pmxyqclsr",
+      "links": [],
+      "media": [
+        {
+          "caption": {
+            "en": "",
+            "tr": ""
+          },
+          "gallery": true,
+          "poster": "images/lokus-2.webp",
+          "src": "images/lokus-fair-poster-genis-aci.webp",
+          "type": "image"
         }
       ],
       "stack": [
@@ -452,19 +452,19 @@
         "UDP",
         "MAVLink"
       ],
-      "media": [
-        {
-          "type": "image",
-          "src": "images/lokus-fair-poster-genis-aci.webp",
-          "poster": "images/lokus-2.webp",
-          "caption": {
-            "tr": "",
-            "en": ""
-          },
-          "gallery": true
-        }
-      ],
-      "links": []
+      "status": {
+        "en": "Developed/On Going",
+        "tr": "Geliştirildi/Devam Ediyor"
+      },
+      "summary": {
+        "en": "Tracking Software developed for AAES",
+        "tr": "AAES için geliştirilen takip yazılımı"
+      },
+      "title": {
+        "en": "LOKUS",
+        "tr": "LOKUS"
+      },
+      "visible": true
     },
     {
       "category": "game",
