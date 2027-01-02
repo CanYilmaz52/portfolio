@@ -1430,6 +1430,18 @@
         "en": "Tools & Frameworks",
         "tr": "Araçlar & Framework'ler"
       }
+    },
+    {
+      "title": {
+        "tr": "Otonom Sistemler",
+        "en": "Autonomous Systems"
+      },
+      "items": [
+        {
+          "tr": "",
+          "en": ""
+        }
+      ]
     }
   ],
   "theme": {
